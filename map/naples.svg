@@ -1,0 +1,24 @@
+<svg viewBox="0 0 1400 1043" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+<image href="{{basemap:naples}}" x="0" y="0" width="1400" height="1043"/>
+<path d="M366.2,322.9 L466.7,427.3 L646.2,541.1 L933.3,711.8 L1145.1,811.3" fill="none" stroke="#fff" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+<path d="M366.2,322.9 L466.7,427.3 L646.2,541.1 L933.3,711.8 L1145.1,811.3" fill="none" stroke="#18263a" stroke-width="3.6" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="444.8" y="165.0" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Naples airport</text>
+<text x="255.2" y="376.3" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#2b2f35" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Apartment</text>
+<text x="256.4" y="450.8" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Lungomare</text>
+<text x="290.8" y="296.1" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">MANN museum</text>
+<text x="380.2" y="312.9" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Napoli Centrale</text>
+<text x="632.2" y="563.1" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Ercolano Scavi</text>
+<text x="941.0" y="478.0" text-anchor="start" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Vesuvius</text>
+<text x="1167.1" y="819.3" text-anchor="start" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Pompeii</text>
+<rect x="423.8" y="164.0" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 430.8 171.0)"/>
+<path d="M258.2,379.3 V368.3 L269.2,358.3 L280.2,368.3 V379.3 Z" fill="#c8102e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="276.4" cy="436.8" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="276.4" y="443.8" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">1</text>
+<circle cx="290.8" cy="318.1" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="290.8" y="325.1" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">4</text>
+<rect x="359.2" y="315.9" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 366.2 322.9)"/>
+<rect x="639.2" y="534.1" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 646.2 541.1)"/>
+<circle cx="919.0" cy="470.0" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="919.0" y="477.0" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">3</text>
+<circle cx="1145.1" cy="811.3" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="1145.1" y="818.3" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">2</text>
+<g transform="translate(1344 70)" fill="#18263a"><path d="M0,-28 L11,10 L0,3 L-11,10 Z"/><text y="36" text-anchor="middle" font-size="20" font-family="Georgia,serif">N</text></g>
+<g font-size="17" fill="#2b2f35"><rect x="1123" y="959" width="241" height="50" rx="5" fill="#f7f6f2" fill-opacity=".85"/><line x1="1137.0" y1="993" x2="1350.0" y2="993" stroke="#2b2f35" stroke-width="3"/><line x1="1137.0" y1="986" x2="1137.0" y2="1000" stroke="#2b2f35" stroke-width="3"/><line x1="1350.0" y1="986" x2="1350.0" y2="1000" stroke="#2b2f35" stroke-width="3"/><text x="1137.0" y="981">0</text><text x="1350.0" y="981" text-anchor="end">5 km</text></g>
+<text x="12" y="1031" font-size="14" fill="#4a4f57" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Relief: Esri, USGS · Roads: © OpenStreetMap contributors</text>
+</svg>

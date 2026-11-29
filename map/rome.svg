@@ -1,0 +1,22 @@
+<svg viewBox="0 0 1400 1071" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+<image href="{{basemap:rome}}" x="0" y="0" width="1400" height="1071"/>
+<text x="586.8" y="701.3" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#2b2f35" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Apartment</text>
+<text x="976.8" y="817.9" text-anchor="start" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Colosseum</text>
+<text x="213.9" y="365.9" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Vatican</text>
+<text x="661.1" y="548.8" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Pantheon</text>
+<text x="483.6" y="870.2" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Trastevere</text>
+<text x="976.8" y="190.9" text-anchor="start" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Borghese</text>
+<text x="1145.8" y="530.6" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Termini</text>
+<text x="799.8" y="757.6" text-anchor="start" font-family="Georgia,serif" font-size="26" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Capitoline</text>
+<path d="M591.8,688.3 V677.3 L602.8,667.3 L613.8,677.3 V688.3 Z" fill="#d98c00" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="952.8" cy="809.9" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="952.8" y="816.9" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">3</text>
+<circle cx="213.9" cy="391.9" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="213.9" y="398.9" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">2</text>
+<circle cx="661.1" cy="574.8" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="661.1" y="581.8" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">1</text>
+<circle cx="505.6" cy="862.2" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="505.6" y="869.2" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">5</text>
+<circle cx="952.8" cy="182.9" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="952.8" y="189.9" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">6</text>
+<rect x="1120.8" y="515.6" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 1127.8 522.6)"/>
+<circle cx="777.8" cy="731.6" r="17" fill="#18263a" stroke="#fff" stroke-width="3"/><text x="777.8" y="738.6" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#fff">4</text>
+<g transform="translate(1344 70)" fill="#18263a"><path d="M0,-28 L11,10 L0,3 L-11,10 Z"/><text y="36" text-anchor="middle" font-size="20" font-family="Georgia,serif">N</text></g>
+<g font-size="17" fill="#2b2f35"><rect x="1219" y="987" width="145" height="50" rx="5" fill="#f7f6f2" fill-opacity=".85"/><line x1="1232.7" y1="1021" x2="1350.0" y2="1021" stroke="#2b2f35" stroke-width="3"/><line x1="1232.7" y1="1014" x2="1232.7" y2="1028" stroke="#2b2f35" stroke-width="3"/><line x1="1350.0" y1="1014" x2="1350.0" y2="1028" stroke="#2b2f35" stroke-width="3"/><text x="1232.7" y="1009">0</text><text x="1350.0" y="1009" text-anchor="end">500 m</text></g>
+<text x="12" y="1059" font-size="14" fill="#4a4f57" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Esri, HERE, Garmin · © OpenStreetMap contributors</text>
+</svg>

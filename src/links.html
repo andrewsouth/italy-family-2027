@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<title>Maps and links · Italy 2027</title>
+<style>
+/* One reading column of link lists, in the plan page's style. Day links and booking links come from data/trip.json; add others by copying an <li>. */
+:root{
+  --bg:#ffffff; --fg:#1F1F1F; --muted:#4A4A4A; --head:#002E5D; --card:#f3f5f8; --line:#dde2ea; --link:#1d5fa8;
+  --display:Georgia,"Times New Roman",serif; --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --fg:#e8eaee; --muted:#aab2bd; --head:#9cc3f0; --card:#19212b; --line:#2a3340; --link:#8fc0f5; color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);color:var(--head);font-size:2rem;line-height:1.15;margin:0;font-weight:normal}
+h2{font-family:var(--display);color:var(--head);font-size:1.3rem;margin:34px 0 10px;font-weight:normal}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:64ch}
+.sub a{color:var(--link)}
+ul.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.links li{background:var(--card);border-radius:10px;padding:10px 14px}
+ul.links a{color:var(--link);font-weight:700;text-decoration:none}
+ul.links a:hover{text-decoration:underline}
+ul.links small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+ul.cols{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.foot{margin-top:36px;font-size:.8rem;color:var(--muted)}
+.foot a{color:var(--link)}
+</style>
+{{nav}}
+<div class="wrap">
+<p class="eyebrow">Italy 2027</p>
+<h1>Maps and links</h1>
+<p class="sub">Each day opens in Google Maps with its stops in order, so you can load it on your phone. City days are set to walking, the train days to transit, and the van days to driving. The apartments are shown by neighborhood only, since we haven't booked them (and won't post addresses here).</p>
+
+<h2>Each day in Google Maps</h2>
+{{daylinks}}
+
+<h2>Official booking sites</h2>
+{{bookinglinks}}
+
+<h2>Getting around</h2>
+<ul class="links cols">
+  <li><a href="https://www.trenitalia.com/en.html">Trenitalia</a><small>Frecciarossa fast trains and the Campania Express</small></li>
+  <li><a href="https://www.italotreno.com/en">Italo</a><small>The other fast-train company (Naples, Rome, Florence, Venice)</small></li>
+  <li><a href="https://www.eavsrl.it/">EAV Campania Express</a><small>Naples to Ercolano and Pompeii</small></li>
+  <li><a href="https://actv.avmspa.it/en">ACTV vaporetto</a><small>Venice water buses (line 1 on the Grand Canal)</small></li>
+  <li><a href="https://www.suedtirolmobil.info/en/">South Tyrol public transport</a><small>Buses in Val Gardena (Mobil Card)</small></li>
+  <li><a href="https://www.valgardena.it/en/">Val Gardena tourism</a><small>Lifts, Gardena Card, guides</small></li>
+</ul>
+
+<h2>Before we go</h2>
+<ul class="links cols">
+  <li><a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Italy.html">US State Department: Italy</a><small>Entry rules and advisories</small></li>
+  <li><a href="https://travel-europe.europa.eu/etias_en">ETIAS travel authorization</a><small>The EU's new pre-travel check for US visitors; confirm whether it's live by 2027</small></li>
+  <li><a href="https://travel.state.gov/content/travel/en/passports.html">US passports</a><small>Check every expiry date (six months past the trip is safest)</small></li>
+  <li><a href="https://www.comune.venezia.it/en/content/venice-access-fee">Venice access fee</a><small>Day-tripper fee; overnight guests are exempt but may need to register</small></li>
+</ul>
+
+<h2>Research sources</h2>
+{{sources}}
+
+<p class="foot">Something missing? Add an <code>&lt;li&gt;</code> line to <code>src/links.html</code>, or a booking link to <code>data/trip.json</code>, then run <code>python3 build.py</code>. <a href="plan.html">Plan and costs</a> · <a href="index.html">Back to the tour</a></p>
+</div>

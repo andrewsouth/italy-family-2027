@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The South family's Italy trip, 2027: Naples, Rome, Tuscany, Venice, and the Dolomites in sixteen nights.">
+<meta property="og:title" content="Plan and costs · Italy 2027">
+<meta property="og:description" content="The South family's Italy trip, 2027: Naples, Rome, Tuscany, Venice, and the Dolomites in sixteen nights.">
+<meta property="og:image" content="https://andrewsouth.github.io/italy-family-2027/images/cover.jpg">
+<meta property="og:url" content="https://andrewsouth.github.io/italy-family-2027/plan.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Plan and costs · Italy 2027</title>
+<style>
+/* One reading column: the date question, the calendar checks, booking deadlines, every price, and a budget calculator.
+   This is the only page with costs (Andrew's rule); build.py fails if a price shows up on any other page. */
+:root{
+  --bg:#ffffff; --fg:#1F1F1F; --muted:#4A4A4A; --head:#002E5D;
+  --card:#f3f5f8; --line:#dde2ea; --chip:#e7edf5; --warn:#8a4b00; --warnbg:#fff4e0; --ok:#256b3f; --okbg:#e8f4ec; --link:#1d5fa8;
+  --display:Georgia,"Times New Roman",serif; --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --fg:#e8eaee; --muted:#aab2bd; --head:#9cc3f0;
+  --card:#19212b; --line:#2a3340; --chip:#22303f; --warn:#f0b450; --warnbg:#2b2214; --ok:#8fd3a6; --okbg:#15261c; --link:#8fc0f5; color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:var(--link)}
+.wrap{max-width:780px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);color:var(--head);font-size:2rem;line-height:1.15;margin:0;font-weight:normal}
+h2{font-family:var(--display);color:var(--head);font-size:1.35rem;margin:40px 0 10px;font-weight:normal;scroll-margin-top:60px}
+h3{font-family:var(--display);color:var(--head);font-size:1.05rem;margin:0 0 6px;font-weight:normal}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:64ch}
+.note{font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 0}
+.stat{background:var(--card);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:1.35rem;color:var(--head);font-weight:normal}
+.stat span{font-size:.8rem;color:var(--muted)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.fix{background:var(--warnbg);border-radius:10px;padding:12px 16px;font-size:.92rem;margin-top:14px}
+.fix b{color:var(--warn)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp td:first-child{font-weight:bold;color:var(--head);white-space:nowrap}
+.win{background:var(--okbg);color:var(--ok)}
+ul.cal{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.cal li{background:var(--card);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:.92rem}
+ul.cal .d{font-family:var(--display);color:var(--head)}
+.flag{display:inline-block;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:1px}
+.flag.ok{background:var(--okbg);color:var(--ok)} .flag.warn{background:var(--warnbg);color:var(--warn)}
+.calc{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 14px}
+label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+input{font:inherit;font-size:.95rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
+input:focus-visible{outline:2px solid var(--head);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--fg)}
+.check input{width:18px;height:18px}
+.total{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.total .big{font-family:var(--display);font-size:2rem;color:var(--head);font-variant-numeric:tabular-nums}
+.total .sm{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.guess{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.foot{margin-top:36px;font-size:.8rem;color:var(--muted)}
+
+.sitenav{background:#18263a;color:#f2f1ec;font-family:Arial,Helvetica,sans-serif;font-size:.86rem;position:sticky;top:0;z-index:10}
+.sitenav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px))}
+.sitenav .brand{font-family:Georgia,"Times New Roman",serif;font-size:1rem;color:#f2f1ec;text-decoration:none;margin-right:auto}
+.sitenav a.pg{color:#b9c0c8;text-decoration:none;padding:3px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.sitenav a.pg:hover{color:#f2f1ec}
+.sitenav a.pg[aria-current]{color:#f2f1ec;border-bottom-color:#d6b06a}
+@media (max-width:640px){.sitenav .in{gap:2px 12px}.sitenav .brand{flex-basis:100%}}
+body{margin:0}
+@media print{.sitenav{display:none}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><div class="in"><a class="brand" href="index.html">Italy 2027</a><a class="pg" href="index.html">Tour</a><a class="pg" href="naples.html">Naples</a><a class="pg" href="rome.html">Rome</a><a class="pg" href="tuscany.html">Tuscany</a><a class="pg" href="venice.html">Venice</a><a class="pg" href="dolomites.html">Dolomites</a><a class="pg" href="plan.html" aria-current=page>Plan and costs</a><a class="pg" href="links.html">Links</a><a class="pg" href="italy-2027-brochure.pdf" target="_blank" rel="noopener">Brochure (PDF)</a></div></nav>
+
+<div class="wrap">
+<p class="eyebrow">Italy 2027 · planning</p>
+<h1>Plan, dates, and costs</h1>
+<p class="sub">The working page: which dates, what the calendar does to the plan, when each booking opens, and what it all might cost. The day-by-day plans are on the region pages (<a href="naples.html">Naples</a>, <a href="rome.html">Rome</a>, <a href="tuscany.html">Tuscany</a>, <a href="venice.html">Venice</a>, <a href="dolomites.html">Dolomites</a>).</p>
+
+<div class="stats">
+  <div class="stat"><b>16</b><span>nights (August plan)</span></div>
+  <div class="stat"><b>6</b><span>travelers</span></div>
+  <div class="stat"><b>5</b><span>regions, 3 fast trains</span></div>
+  <div class="stat"><b>10</b><span>sights to book ahead</span></div>
+</div>
+
+<h2 id="dates">The open question: June or August?</h2>
+<p>The plan on this site uses <b>August 4 to 20</b>. A <b>June 12 to 26</b> window is under serious consideration, and it's better for the Dolomites, which is the part of the trip with the most to lose.</p>
+<div class="tbl"><table class="cmp">
+  <tr><th></th><th>June 12 to 26</th><th>August 4 to 20 (shown)</th></tr>
+  <tr><td>Length</td><td>15 days, 14 nights (Sat to Sat)</td><td class="win">17 days, 16 nights (Wed to Fri)</td></tr>
+  <tr><td>Dolomites</td><td class="win">Mountain huts (rifugi) open June 10 to 20; late June is peak alpine wildflowers</td><td>Full season; huts and trails at their busiest</td></tr>
+  <tr><td>Lago di Braies</td><td class="win">No vehicle restriction (it runs Jul 1 to Sep 15)</td><td>Restricted 9:00 to 16:00; we'd arrive before 9:00, parking booked</td></tr>
+  <tr><td>Crowds and prices</td><td class="win">Well below August</td><td>Peak season everywhere</td></tr>
+  <tr><td>Daylight</td><td class="win">About an hour longer</td><td>Long, but shorter</td></tr>
+  <tr><td>Heat in Naples and Rome</td><td class="win">Hot, usually a little less</td><td>Hottest weeks of the year</td></tr>
+  <tr><td>Holidays</td><td>June 2 (Republic Day) is before we arrive</td><td>Ferragosto, Aug 15: Italy goes on holiday; roads and the mountains fill</td></tr>
+  <tr><td>Siena</td><td>Quiet</td><td>The Palio is Aug 16, after we leave Tuscany (Siena fills up the days before)</td></tr>
+</table></div>
+<div class="fix"><b>If June wins:</b> two nights have to come out of the plan (16 to 14). Which two is still open; the shortest changes are one Rome night and one Dolomites night, or the Venice-airport night (flying home from Venice on the drive-down day is tight). Every "booking opens" date below moves about seven weeks earlier, and the girls' school calendar needs checking. Also confirm that the Vatican's Friday-night openings, the Seceda lift, and the Tre Cime toll road are all running by mid-June.</div>
+
+<h2>What the August calendar does</h2>
+<ul class="cal">
+  <li><span class="d">Thu Aug 5</span><span><span class="flag ok">Fits</span>The archaeological museum (MANN) closes on Tuesdays; Day 2 is a Thursday.</span></li>
+  <li><span class="d">Fri Aug 6</span><span><span class="flag ok">Fits</span>Day 3's Vatican Museums night opening is a Friday-only summer event, and Aug 6 is a Friday.</span></li>
+  <li><span class="d">Sun Aug 8</span><span><span class="flag warn">Check</span>The Vatican Museums are closed on Sundays. Day 5 only needs St Peter's Basilica, which is open, but Sunday Masses limit parts of it and the Angelus fills St Peter's Square at noon. Go at the 7:30 opening as planned.</span></li>
+  <li><span class="d">Aug 9 to 13</span><span><span class="flag warn">Conflict</span>The Tuscany stay is Monday to Friday, but many farms rent only Saturday to Saturday in August. Ask each farm up front, or rework the order of Rome and Tuscany.</span></li>
+  <li><span class="d">Sat Aug 14</span><span><span class="flag warn">Traffic</span>The drive from Venice to Val Gardena falls on the Saturday before Ferragosto, one of the busiest road days of the Italian year. Our routing estimate is about 4.5 hours without traffic, more than the 2.5 to 3 in the trip notes. Leave as early as the van pickup allows.</span></li>
+  <li><span class="d">Sun Aug 15</span><span><span class="flag ok">Fits</span>Ferragosto on the Alpe di Siusi: the lifts run, and Ortisei has a village festa in the evening. Some shops close.</span></li>
+  <li><span class="d">Thu Aug 19</span><span><span class="flag ok">Fits</span>Lago di Braies before the 9:00 restriction, then the long drive back to the airport area.</span></li>
+</ul>
+
+<h2>Booking calendar (August dates)</h2>
+<div class="tbl"><table>
+  <tr><th>Book</th><th>When it opens</th><th class="n">Do it by</th></tr>
+  <tr><td>Flights (Salt Lake City to Naples, home from Venice)</td><td>Now: about 11 months ahead</td><td class="n">As soon as dates are set</td></tr>
+  <tr><td>Seceda lift slot, Tre Cime toll road, via ferrata guide</td><td>April (spring, for the season)</td><td class="n">April 2027</td></tr>
+  <tr><td>Fast trains (Naples, Rome, Florence, Venice)</td><td>About 4 months ahead</td><td class="n">Early April 2027</td></tr>
+  <tr><td>Pompeii (named tickets)</td><td>Well ahead; daily cap</td><td class="n">May 2027</td></tr>
+  <tr><td>Vatican Museums, Friday night (Aug 6)</td><td>60 days before</td><td class="n">Jun 7, 2027</td></tr>
+  <tr><td>Lago di Braies parking (Aug 19)</td><td>June</td><td class="n">June 2027</td></tr>
+  <tr><td>Florence Duomo dome slot (Aug 10)</td><td>At least a month ahead</td><td class="n">By Jul 10, 2027</td></tr>
+  <tr><td>Vesuvius crater (Aug 5)</td><td>30 days before</td><td class="n">Jul 6, 2027</td></tr>
+  <tr><td>Colosseum Full Experience (Aug 7, 8:30)</td><td>Exactly 30 days before, Rome time</td><td class="n">Jul 8, 2027 (set an alarm)</td></tr>
+  <tr><td>Borghese Gallery (Aug 8)</td><td>About 10 days before</td><td class="n">About Jul 29, 2027</td></tr>
+</table></div>
+<p class="note">Lodging (four apartments, the farm, and an airport hotel) and the two van rentals should be booked as soon as the dates are settled; August is peak season.</p>
+
+<h2>Every price we know</h2>
+<p class="note" style="margin-top:0">From the trip research (2026 prices). Under-18s are free at most state sites in Italy but still need a named ticket.</p>
+<div class="tbl"><table><tr><th>What</th><th>Region</th><th>Price</th><th>Booking opens</th></tr>
+<tr><td>MANN — National Archaeological Museum</td><td>Naples</td><td>€20 adult, under-18 free</td><td></td></tr>
+<tr><td><a href="https://www.vesuvionline.net/">Vesuvius crater</a></td><td>Naples</td><td>~€12 pp</td><td>30 days before</td></tr>
+<tr><td><a href="https://pompeiisites.org/">Pompeii archaeological park</a></td><td>Naples</td><td>€20 adult, under-18 free</td><td>well ahead; daily cap 20,000</td></tr>
+<tr><td><a href="https://ticketing.colosseo.it/">Colosseum, Forum and Palatine</a></td><td>Rome</td><td>€18 / €24 Full Experience; under-18 free but still named</td><td>exactly 30 days before, slot by slot at Rome time</td></tr>
+<tr><td><a href="https://tickets.museivaticani.va/">Vatican Museums and St Peter's</a></td><td>Rome</td><td>€25 adult, €13 ages 6–18</td><td>60 days before</td></tr>
+<tr><td>Borghese Gallery and gardens</td><td>Rome</td><td>€18 incl. fee; under-18 €2</td><td>~10 days before</td></tr>
+<tr><td><a href="https://duomo.firenze.it/">Florence</a></td><td>Tuscany</td><td>Brunelleschi Pass €30 adult, €12 ages 7–14</td><td>book ≥1 month ahead</td></tr>
+<tr><td><a href="https://www.seceda.it/">Seceda ridgeline</a></td><td>Dolomites</td><td>€74 adult return, or covered by the Gardena Card</td><td>April, for the season</td></tr>
+<tr><td>Selva and Passo Gardena</td><td>Dolomites</td><td>~€160–180 pp with an IFMGA guide, gear included</td><td>spring</td></tr>
+<tr><td><a href="https://www.auronzo.info/">Tre Cime di Lavaredo</a></td><td>Dolomites</td><td>€40 per car</td><td>late April</td></tr>
+<tr><td><a href="https://pragsparking.com/">Lago di Braies</a></td><td>Dolomites</td><td>€13–44 depending on lot and time</td><td>June</td></tr>
+<tr><td>Train: Napoli Centrale / Garibaldi to Roma Termini (70 min)</td><td>Transport</td><td>Frecciarossa or Italo, €20–40 pp booked ahead</td><td>Fares open about 4 months ahead</td></tr>
+<tr><td>Train: Roma Termini to Florence airport (FLR) (90 min)</td><td>Transport</td><td>see the fare estimate below</td><td>Fares open about 4 months ahead</td></tr>
+<tr><td>Train: Florence airport (FLR) to Venezia Santa Lucia (2 h)</td><td>Transport</td><td>€30–45 pp</td><td>Fares open about 4 months ahead</td></tr></table></div>
+
+<h2>Budget calculator</h2>
+<p class="note" style="margin-top:0">Ticket prices come from the table above. <span class="guess">Rough guess</span> marks defaults that are placeholders until we have real quotes: change any number and the total updates. International flights and travel insurance are not included.</p>
+<div class="calc" id="calc">
+  <div class="inputs">
+    <label>Adults<input type="number" id="adults" value="2" min="0"></label>
+    <label>Kids (under 18)<input type="number" id="kids" value="4" min="0"></label>
+    <label>Euro to dollar<input type="number" id="fx" value="1.10" step="0.01"></label>
+    <label>Food, € per day for everyone <span class="guess">Rough guess</span><input type="number" id="food" value="220"></label>
+  </div>
+  <h3>Lodging, € per night <span class="guess">Rough guesses</span></h3>
+  <div class="inputs">
+    <label>Naples apartment × 2<input type="number" id="l_nap" value="250"></label>
+    <label>Rome apartment × 3<input type="number" id="l_rome" value="400"></label>
+    <label>Tuscan farm × 4<input type="number" id="l_tus" value="450"></label>
+    <label>Venice apartment × 1<input type="number" id="l_ven" value="450"></label>
+    <label>Ortisei apartment × 5<input type="number" id="l_dol" value="450"></label>
+    <label>Airport hotel, 2 rooms × 1<input type="number" id="l_air" value="300"></label>
+  </div>
+  <h3>Getting around</h3>
+  <div class="inputs">
+    <label>Train fare, € per person per ride (3 rides)<input type="number" id="train" value="35"></label>
+    <label>9-seat van, € per day (10 days) <span class="guess">Rough guess</span><input type="number" id="van" value="170"></label>
+    <label>Van fuel, tolls, parking, € <span class="guess">Rough guess</span><input type="number" id="fuel" value="450"></label>
+    <label>Airport transfers and taxis, € <span class="guess">Rough guess</span><input type="number" id="taxi" value="250"></label>
+  </div>
+  <h3>Optional</h3>
+  <div class="inputs">
+    <label class="check"><input type="checkbox" id="o_bor" checked>Borghese Gallery (everyone)</label>
+    <label class="check"><input type="checkbox" id="o_fer" checked>Guided via ferrata (everyone)</label>
+    <label class="check"><input type="checkbox" id="o_cook" checked>Pasta class (€70 pp, <span class="guess">rough guess</span>)</label>
+  </div>
+  <div class="tbl"><table id="lines"></table></div>
+  <div class="total"><span class="big" id="tot">€0</span><span class="sm" id="usd"></span><span class="sm" id="pp"></span></div>
+</div>
+<p class="note">Kid prices assume all four girls are under 18; the Vatican charges ages 6 to 18 and the Duomo pass ages 7 to 14, so check each girl's age at the trip. Seceda has no kid price in our notes, so kids are counted at the adult fare. Fast-train kid fares are often discounted; the calculator doesn't assume it.</p>
+
+<p class="foot">Prices are from late-2026 research and will change. Nothing here is booked yet. <a href="links.html">Booking links</a> · <a href="index.html">Back to the tour</a></p>
+</div>
+
+<script>
+(() => {
+  const v = id => +document.getElementById(id).value || 0;
+  const c = id => document.getElementById(id).checked;
+  const eur = n => "€" + Math.round(n).toLocaleString("en-US");
+  function run() {
+    const A = v("adults"), K = v("kids"), P = A + K;
+    const L = [
+      ["Lodging: Naples, 2 nights", 2 * v("l_nap")], ["Lodging: Rome, 3 nights", 3 * v("l_rome")],
+      ["Lodging: Tuscan farm, 4 nights", 4 * v("l_tus")], ["Lodging: Venice, 1 night", v("l_ven")],
+      ["Lodging: Ortisei, 5 nights", 5 * v("l_dol")], ["Lodging: airport hotel, 1 night", v("l_air")],
+      ["Food, 17 days", 17 * v("food")],
+      ["Fast trains, 3 rides", 3 * P * v("train")],
+      ["Van, 10 days (4 in Tuscany, 6 in the Dolomites)", 10 * v("van")], ["Fuel, tolls, parking", v("fuel")],
+      ["Airport transfers and taxis", v("taxi")],
+      ["Pompeii (adults €20, under-18 free)", 20 * A], ["Vesuvius crater (~€12 pp)", 12 * P],
+      ["MANN museum (adults €20)", 20 * A], ["Colosseum Full Experience (adults €24)", 24 * A],
+      ["Vatican Museums (€25 adult, €13 ages 6–18)", 25 * A + 13 * K], ["Pantheon (~€5)", 5 * P],
+      ["Florence Brunelleschi Pass (€30 adult, €12 ages 7–14)", 30 * A + 12 * K], ["Villa Costanza parking", 5],
+      ["Seceda lift (€74 return)", 74 * P], ["Tre Cime toll road (€40 per car)", 40], ["Braies parking (€13–44)", 30],
+      ["Alpe di Siusi gondola (rough guess €30 pp)", 30 * P],
+    ];
+    if (c("o_bor")) L.push(["Borghese Gallery (€18 adult, €2 under-18)", 18 * A + 2 * K]);
+    if (c("o_fer")) L.push(["Guided via ferrata (~€170 pp)", 170 * P]);
+    if (c("o_cook")) L.push(["Pasta class (rough guess)", 70 * P]);
+    const total = L.reduce((s, [, n]) => s + n, 0);
+    document.getElementById("lines").innerHTML = "<tr><th>Item</th><th class=n>Cost</th></tr>" +
+      L.map(([t, n]) => `<tr><td>${t}</td><td class=n>${eur(n)}</td></tr>`).join("");
+    document.getElementById("tot").textContent = eur(total);
+    document.getElementById("usd").textContent = "≈ $" + Math.round(total * v("fx")).toLocaleString("en-US") + " US";
+    document.getElementById("pp").textContent = P ? "≈ $" + Math.round(total * v("fx") / P).toLocaleString("en-US") + " per person" : "";
+  }
+  document.getElementById("calc").addEventListener("input", run);
+  run();
+})();
+</script>
+</body>
+</html>

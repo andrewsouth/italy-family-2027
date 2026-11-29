@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The South family's Italy trip, 2027: Naples, Rome, Tuscany, Venice, and the Dolomites in sixteen nights.">
+<meta property="og:title" content="Italy 2027 · The South family">
+<meta property="og:description" content="The South family's Italy trip, 2027: Naples, Rome, Tuscany, Venice, and the Dolomites in sixteen nights.">
+<meta property="og:image" content="https://andrewsouth.github.io/italy-family-2027/images/cover.jpg">
+<meta property="og:url" content="https://andrewsouth.github.io/italy-family-2027/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Italy 2027 · The South family</title>
+<style>
+/* Tour page: a photo cover, the trip at a glance with the route map, the 17-day itinerary, a card per region, and a closing banner.
+   Print layout: three letter pages (cover and map; itinerary; regions), printed to the brochure PDF by tools/render.py. */
+:root{
+  --paper:#f5f6f3; --ink:#002E5D; --fg:#1F1F1F; --muted:#4A4A4A; --rule:#d9dcd6; --gold:#a5803c; --card:#ffffff;
+  --display:Georgia,"Times New Roman",serif; --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161d; --ink:#b9d2ee; --fg:#e6e8ea; --muted:#a6aeb8; --rule:#2a333e; --gold:#d6b06a; --card:#18202a; color-scheme:dark}}
+body{background:var(--paper);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.col{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:normal;text-wrap:balance;margin:0}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+
+.cover{position:relative;color:#f4f3ee;background:#1b2430 url("images/cover.jpg") center 45%/cover no-repeat;min-height:min(80vh,640px);display:flex;align-items:flex-end}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,30,.05) 25%,rgba(14,20,30,.35) 55%,rgba(14,20,30,.85) 100%)}
+.cover .col{position:relative;width:100%;padding-block:120px 34px}
+.cover .kicker{color:#f1d9a6}
+.cover h1{font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin-top:10px;letter-spacing:-.01em;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cover h1 span{display:block;font-style:italic;font-size:.5em;color:#efe0bd;margin-top:10px;letter-spacing:0}
+.tagline{margin:18px 0 0;font-size:.9rem;letter-spacing:.06em;color:#dfe3e7}
+.tagline b{font-weight:normal;margin:0 8px;color:#f1d9a6}
+.who{margin:8px 0 0;font-size:.85rem;color:#c9d0d8}
+.credit-on{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:8px;font-size:.62rem;color:rgba(255,255,255,.6)}
+.getpdf{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 16px;border-radius:4px;background:#d6b06a;color:#18263a;font-size:.9rem;font-weight:bold;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.getpdf:hover{background:#e3c58a}
+.getpdf small{font-weight:normal;opacity:.75}
+
+section{padding-block:44px 6px}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sh h2{font-size:1.75rem;color:var(--ink)}
+.sh .kicker{color:var(--gold);white-space:nowrap}
+.sh::after{content:"";flex:1;border-top:1px solid var(--rule);transform:translateY(-6px)}
+
+.datebox{background:#fff4e0;color:#5a3a00;border-left:4px solid #d98c00;border-radius:4px;padding:10px 14px;font-size:.92rem;margin:0 0 18px}
+.datebox a{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .datebox{background:#2b2214;color:#f0d9a8}}
+
+.glancewrap{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.glance{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.glance div{background:var(--card);padding:11px 14px;display:grid;gap:2px;min-width:0}
+.glance span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.glance b{font-family:var(--display);font-weight:normal;font-size:1.08rem;color:var(--ink)}
+.glance small{font-size:.8rem;color:var(--muted)}
+.legend{display:grid;gap:6px;font-size:.84rem;margin-top:14px}
+.legend a{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none}
+.legend a:hover{text-decoration:underline}
+.legend i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);flex:none}
+.legend .ln{display:inline-block;width:22px;border-top:3px solid #9b3b2e;flex:none}
+.legend .tr{border-top:3px dotted #18263a}
+.map{border-radius:4px;overflow:hidden;border:1px solid var(--rule);background:#e9e8e3}
+.map svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.glancewrap{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}}
+
+.it{border-top:2px solid var(--ink)}
+.it .r{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.5fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.it .hd{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 0}
+.it .d{font-family:var(--display);font-style:italic;font-size:1.25rem;font-weight:bold}
+.it h3{font-size:1.04rem;color:var(--ink)}
+.it .ov{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.it p{margin:0;font-size:.88rem;color:var(--muted)}
+.n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--display);font-size:.66rem;margin:0 4px 0 8px;vertical-align:1px}
+.it p .n:first-child{margin-left:0}
+@media (max-width:600px){.it .hd{display:none}.it .r{grid-template-columns:38px minmax(0,1fr)}.it p{grid-column:2}}
+
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reg{background:var(--card);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;display:grid;grid-template-rows:auto 1fr;border-top:5px solid var(--c)}
+.reg img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.reg .tx{padding:12px 15px 16px}
+.reg .when{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:bold}
+.reg h3{font-size:1.3rem;color:var(--ink);margin:3px 0 6px}
+.reg p{margin:0;font-size:.88rem;color:var(--muted)}
+.reg:hover h3{text-decoration:underline}
+.reg.wide{grid-column:span 2;grid-template-columns:1.2fr 1fr;grid-template-rows:none}
+.reg.wide img{aspect-ratio:auto;height:100%}
+@media (max-width:760px){.regions{grid-template-columns:1fr 1fr}.reg.wide{grid-column:1/-1}}
+@media (max-width:520px){.regions{grid-template-columns:1fr}.reg.wide{grid-template-columns:1fr}.reg.wide img{aspect-ratio:3/2}}
+
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.bk div{background:var(--card);padding:11px 14px;display:grid;gap:3px}
+.bk b{font-family:var(--display);font-weight:normal;color:var(--ink);font-size:1.02rem}
+.bk span{font-size:.86rem;color:var(--muted)}
+.bknote{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:640px){.bk{grid-template-columns:1fr}}
+.closing{position:relative;margin-top:48px;color:#f4f3ee;background:#1b2430 url("images/closing.jpg") center 50%/cover no-repeat}
+.closing::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,30,.8),rgba(14,20,30,.25))}
+.closing .col{position:relative;padding-block:70px 64px}
+.closing h2{font-size:clamp(1.8rem,5vw,2.6rem);font-style:italic}
+.closing p{margin:10px 0 0;color:#dfe3e7;max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{color:#f4f3ee;text-decoration:none;border:1px solid rgba(244,243,238,.6);border-radius:99px;padding:8px 16px;font-size:.9rem}
+.cta a:hover{background:rgba(244,243,238,.15)}
+.credits{font-size:.68rem;color:var(--muted);padding-block:14px 30px;line-height:1.6}
+.credits a{color:inherit}
+.print-only{display:none}
+
+/* print: three letter pages */
+@page{size:letter;margin:.35in}
+@media print{
+  :root,:root:not([data-theme="light"]){--paper:#fff;--ink:#002E5D;--fg:#1F1F1F;--muted:#4A4A4A;--rule:#d9dcd6;--gold:#a5803c;--card:#f4f4f1;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:9pt;line-height:1.35;background:#fff}
+  .col{max-width:none;padding:0}
+  .cover{min-height:0;height:2.3in;background-position:center 40%;border-radius:3px;overflow:hidden}
+  .cover .col{padding:0 .3in .2in}
+  .cover h1{font-size:34pt}
+  .tagline{margin-top:6px;font-size:8.5pt}.who{font-size:8pt;margin-top:4px}
+  .getpdf,.datebox a.more{display:none}
+  section{padding:0}
+  .sh{margin:0 0 5px}.sh h2{font-size:15pt}
+  #route{margin-top:.12in}
+  .datebox{font-size:7.5pt;padding:5px 8px;margin-bottom:6px}
+  .glancewrap{grid-template-columns:2.1in 1fr;gap:.18in}
+  .glance div{padding:5px 8px}
+  .glance b{font-size:10pt}.glance small{font-size:7pt}.glance span{font-size:6pt}
+  .legend{font-size:7.5pt;gap:3px;margin-top:8px}
+  .map{height:6.75in;width:3.4in;justify-self:center}
+  .map svg{height:100%;width:auto}
+  .days{break-before:page}
+  .it .r{padding:3.5px 0;gap:2px 12px;grid-template-columns:.4in minmax(0,1.25fr) minmax(0,1.6fr)}
+  .it .hd{padding:3px 0;font-size:6.5pt}
+  .it h3{font-size:9.5pt}.it .d{font-size:11pt}.it .ov{font-size:7pt}.it p{font-size:8pt}
+  .n{width:13px;height:13px;font-size:6pt}
+  .regsec{break-before:page}
+  .regions{grid-template-columns:repeat(4,1fr);gap:8px}
+  .reg{break-inside:avoid;border-top-width:3px}
+  .reg img{aspect-ratio:2/1}
+  .reg img{aspect-ratio:4/3}.reg .tx{padding:6px 8px 8px}.reg .when{font-size:6pt}.reg h3{font-size:11pt;margin:1px 0 3px}.reg p{font-size:8pt;line-height:1.3}
+  .reg.wide{grid-column:span 4;grid-template-columns:1.4fr 1fr}
+  .reg.wide img{aspect-ratio:auto;height:2.6in}
+  .booksec{margin-top:.18in}
+  .bk div{padding:6px 9px}.bk b{font-size:10pt}.bk span{font-size:8pt}.bknote{font-size:7.5pt}
+  .closing{display:none}
+  .print-only{display:block;font-size:8pt;color:var(--muted);margin-top:8px}
+  .credits{font-size:5.5pt;line-height:1.3;padding:6px 0 0}
+  .credit-on{font-size:6pt}
+}
+
+.sitenav{background:#18263a;color:#f2f1ec;font-family:Arial,Helvetica,sans-serif;font-size:.86rem;position:sticky;top:0;z-index:10}
+.sitenav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px))}
+.sitenav .brand{font-family:Georgia,"Times New Roman",serif;font-size:1rem;color:#f2f1ec;text-decoration:none;margin-right:auto}
+.sitenav a.pg{color:#b9c0c8;text-decoration:none;padding:3px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.sitenav a.pg:hover{color:#f2f1ec}
+.sitenav a.pg[aria-current]{color:#f2f1ec;border-bottom-color:#d6b06a}
+@media (max-width:640px){.sitenav .in{gap:2px 12px}.sitenav .brand{flex-basis:100%}}
+body{margin:0}
+@media print{.sitenav{display:none}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><div class="in"><a class="brand" href="index.html">Italy 2027</a><a class="pg" href="index.html" aria-current=page>Tour</a><a class="pg" href="naples.html">Naples</a><a class="pg" href="rome.html">Rome</a><a class="pg" href="tuscany.html">Tuscany</a><a class="pg" href="venice.html">Venice</a><a class="pg" href="dolomites.html">Dolomites</a><a class="pg" href="plan.html">Plan and costs</a><a class="pg" href="links.html">Links</a><a class="pg" href="italy-2027-brochure.pdf" target="_blank" rel="noopener">Brochure (PDF)</a></div></nav>
+
+<header class="cover"><div class="col">
+  <p class="kicker">The South family · Italy · 2027</p>
+  <h1>Italy, South to North<span>Naples to the Dolomites in sixteen nights</span></h1>
+  <p class="tagline">Naples<b>·</b>Rome<b>·</b>Tuscany<b>·</b>Venice<b>·</b>Dolomites</p>
+  <p class="who">Andrew, Courtenay, Claire, Kate, Rachel, and Lily</p>
+  <a class="getpdf" href="italy-2027-brochure.pdf" target="_blank" rel="noopener">View the brochure <small>PDF, 3 pages · opens in a new tab</small></a>
+</div><span class="credit-on">Seceda, Val Gardena</span></header>
+
+<section id="route"><div class="col">
+  <div class="sh"><span class="kicker">The route</span><h2>At a glance</h2></div>
+  <p class="datebox"><b>Dates aren't final.</b> This page shows the August 4 to 20 plan. A June 12 to 26 window is also on the table, and it's better for the Dolomites. <a class="more" href="plan.html#dates">Compare the two</a></p>
+  <div class="glancewrap">
+    <div>
+      <div class="glance">
+        <div><span>Length</span><b>17 days, 16 nights</b><small>Aug 4 to 20, 2027 (or June)</small></div>
+        <div><span>Travelers</span><b>Six</b><small>Two parents and four girls</small></div>
+        <div><span>Fly in, fly home</span><b>Naples, Venice</b><small>Open-jaw from Salt Lake City</small></div>
+        <div><span>Getting around</span><b>Fast trains, then a van</b><small>9 seats, in Tuscany and the Dolomites</small></div>
+        <div><span>Highest walk</span><b>Seceda, 2,500 m</b><small>About 8,200 ft</small></div>
+      </div>
+      <div class="legend">
+        <a href="naples.html"><i style="background:#c8102e"></i>Naples · 2 nights</a>
+        <a href="rome.html"><i style="background:#d98c00"></i>Rome · 3 nights</a>
+        <a href="tuscany.html"><i style="background:#2e7d4f"></i>Tuscany · 4 nights</a>
+        <a href="venice.html"><i style="background:#0f7c8a"></i>Venice · 1 night (+1 by the airport)</a>
+        <a href="dolomites.html"><i style="background:#5b3fa8"></i>Dolomites · 5 nights</a>
+        <span><span class="ln tr"></span> Fast trains &nbsp; <span class="ln"></span> Van</span>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Relief map of Italy from Naples to the Dolomites: trains from Naples to Rome, Florence and Venice; a van to a Tuscan farm; and a van loop from Venice to the Dolomites and back">
+    <svg viewBox="0 0 1100 2193" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+<image href="map/overview-basemap.jpg" x="0" y="0" width="1100" height="2193"/>
+<path d="M194.5,1082.1 L194.2,1085.8 L190.0,1091.2 L190.2,1094.2 L185.4,1093.8 L183.6,1092.2 L186.7,1102.2 L190.8,1107.3 L197.4,1109.3 L198.9,1111.2 L196.6,1114.9 L195.6,1129.4 L188.1,1137.2 L191.9,1151.8 L196.6,1162.9 L195.9,1168.8 L198.4,1172.3 L193.4,1176.7 L187.9,1187.1 L181.4,1190.5 L184.6,1197.9 L181.4,1202.7 L180.0,1209.1 L184.9,1214.3 L194.2,1219.6 L210.2,1221.8 L213.9,1225.1 L214.9,1228.1 L217.9,1229.5 L218.7,1233.0 L215.7,1241.0 L223.7,1251.6 L227.8,1252.7 L228.3,1255.4 L230.5,1256.6 L230.7,1259.7 L233.8,1263.3 L242.9,1268.6 L246.1,1272.7 L245.7,1275.2 L242.9,1275.5 L241.5,1277.3" fill="none" stroke="#fff" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+<path d="M194.5,1082.1 L194.2,1085.8 L190.0,1091.2 L190.2,1094.2 L185.4,1093.8 L183.6,1092.2 L186.7,1102.2 L190.8,1107.3 L197.4,1109.3 L198.9,1111.2 L196.6,1114.9 L195.6,1129.4 L188.1,1137.2 L191.9,1151.8 L196.6,1162.9 L195.9,1168.8 L198.4,1172.3 L193.4,1176.7 L187.9,1187.1 L181.4,1190.5 L184.6,1197.9 L181.4,1202.7 L180.0,1209.1 L184.9,1214.3 L194.2,1219.6 L210.2,1221.8 L213.9,1225.1 L214.9,1228.1 L217.9,1229.5 L218.7,1233.0 L215.7,1241.0 L223.7,1251.6 L227.8,1252.7 L228.3,1255.4 L230.5,1256.6 L230.7,1259.7 L233.8,1263.3 L242.9,1268.6 L246.1,1272.7 L245.7,1275.2 L242.9,1275.5 L241.5,1277.3" fill="none" stroke="#9b3b2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M471.4,504.4 L470.7,502.5 L468.9,502.6 L463.4,496.1 L454.0,494.0 L444.1,503.0 L438.0,515.6 L372.7,534.6 L359.8,527.2 L336.7,521.9 L322.9,517.4 L286.2,501.0 L266.5,500.6 L255.2,506.0 L247.6,515.4 L235.8,526.3 L221.8,534.3 L211.6,537.8 L207.1,538.1 L176.7,533.6 L162.3,539.2 L140.2,542.2 L137.5,541.7 L142.3,530.5 L141.3,528.4 L143.2,526.5 L141.5,525.5 L138.6,526.4 L140.2,530.0 L137.9,531.4 L133.4,529.6 L129.2,531.1 L123.6,530.9 L122.4,529.3 L122.9,530.6 L117.0,524.4 L106.9,521.2 L100.9,517.5 L93.3,507.4 L91.9,492.8 L96.4,488.0 L98.1,480.7 L105.1,476.3 L117.1,456.1 L122.7,441.6 L125.9,438.0 L131.0,427.6 L141.7,420.8 L147.8,412.6 L150.2,404.2 L146.2,396.0 L145.0,386.9 L147.5,374.6 L154.3,362.8 L159.3,358.7 L164.4,358.5 L169.0,352.6 L171.5,339.9 L174.2,333.9 L174.5,321.4 L175.6,321.6 L173.0,317.2 L173.1,313.6 L173.6,309.2 L175.2,307.4 L170.7,306.1 L170.2,303.0 L166.9,297.5 L165.0,287.2 L167.8,278.2 L173.4,267.9 L178.0,262.6 L180.6,255.6 L195.3,247.5 L198.3,244.3 L201.3,238.9 L203.1,231.5 L211.6,218.0 L215.1,206.8 L216.5,195.9 L221.4,184.6 L221.7,179.9 L218.7,174.2 L219.0,171.2 L225.6,163.9 L230.5,161.0 L229.5,158.2 L229.6,160.4 L232.0,161.6 L243.9,160.6 L247.7,162.4 L260.2,153.8 L269.3,141.0 L269.4,137.1 L271.3,134.7 L271.9,128.8 L276.0,117.1 L278.7,113.2 L286.4,107.8 L287.1,106.2 L279.2,113.3 L276.1,121.5 L283.9,124.0 L288.3,124.2 L290.7,122.7 L292.0,124.0 L295.4,123.9 L301.7,133.0 L307.6,132.2" fill="none" stroke="#fff" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+<path d="M471.4,504.4 L470.7,502.5 L468.9,502.6 L463.4,496.1 L454.0,494.0 L444.1,503.0 L438.0,515.6 L372.7,534.6 L359.8,527.2 L336.7,521.9 L322.9,517.4 L286.2,501.0 L266.5,500.6 L255.2,506.0 L247.6,515.4 L235.8,526.3 L221.8,534.3 L211.6,537.8 L207.1,538.1 L176.7,533.6 L162.3,539.2 L140.2,542.2 L137.5,541.7 L142.3,530.5 L141.3,528.4 L143.2,526.5 L141.5,525.5 L138.6,526.4 L140.2,530.0 L137.9,531.4 L133.4,529.6 L129.2,531.1 L123.6,530.9 L122.4,529.3 L122.9,530.6 L117.0,524.4 L106.9,521.2 L100.9,517.5 L93.3,507.4 L91.9,492.8 L96.4,488.0 L98.1,480.7 L105.1,476.3 L117.1,456.1 L122.7,441.6 L125.9,438.0 L131.0,427.6 L141.7,420.8 L147.8,412.6 L150.2,404.2 L146.2,396.0 L145.0,386.9 L147.5,374.6 L154.3,362.8 L159.3,358.7 L164.4,358.5 L169.0,352.6 L171.5,339.9 L174.2,333.9 L174.5,321.4 L175.6,321.6 L173.0,317.2 L173.1,313.6 L173.6,309.2 L175.2,307.4 L170.7,306.1 L170.2,303.0 L166.9,297.5 L165.0,287.2 L167.8,278.2 L173.4,267.9 L178.0,262.6 L180.6,255.6 L195.3,247.5 L198.3,244.3 L201.3,238.9 L203.1,231.5 L211.6,218.0 L215.1,206.8 L216.5,195.9 L221.4,184.6 L221.7,179.9 L218.7,174.2 L219.0,171.2 L225.6,163.9 L230.5,161.0 L229.5,158.2 L229.6,160.4 L232.0,161.6 L243.9,160.6 L247.7,162.4 L260.2,153.8 L269.3,141.0 L269.4,137.1 L271.3,134.7 L271.9,128.8 L276.0,117.1 L278.7,113.2 L286.4,107.8 L287.1,106.2 L279.2,113.3 L276.1,121.5 L283.9,124.0 L288.3,124.2 L290.7,122.7 L292.0,124.0 L295.4,123.9 L301.7,133.0 L307.6,132.2" fill="none" stroke="#9b3b2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307.6,132.2 L319.3,139.3 L325.7,138.0 L329.6,140.0 L331.3,143.5 L332.8,142.8 L331.6,146.1 L333.2,147.4 L332.4,145.4 L334.3,146.5 L334.4,145.2 L339.1,144.2 L340.1,142.8 L339.3,141.9 L341.1,140.5 L343.6,142.0 L346.5,140.8 L345.8,141.5 L348.2,141.6 L351.0,139.8 L351.9,140.8 L356.4,140.4 L359.4,136.0 L363.7,128.9 L360.6,114.3 L365.1,104.4 L363.1,94.2 L359.4,89.9 L358.7,86.8 L360.6,80.5 L356.1,74.4 L355.9,69.0 L353.7,65.7 L355.4,62.5 L358.7,60.8 L359.0,56.9 L367.8,60.0 L378.5,55.3 L385.7,55.8 L391.0,61.4 L396.8,62.6 L398.5,66.6 L407.0,66.2 L409.5,67.0 L411.1,69.4 L425.2,75.4 L432.2,75.9 L436.2,77.4 L439.5,75.9 L440.1,76.7 L440.0,78.1 L436.4,77.5 L432.2,75.9 L425.3,75.4 L419.0,72.9 L420.9,77.0 L420.6,80.9 L417.0,82.5 L412.1,82.6 L407.9,86.3 L407.4,88.5 L408.4,84.8 L412.0,82.7 L417.0,82.5 L420.6,80.9 L420.9,77.0 L419.0,72.9 L425.3,75.4 L432.2,75.9 L436.2,77.4 L439.5,75.9 L441.4,81.1 L440.1,85.8 L441.1,93.7 L440.3,98.7 L443.0,107.5 L441.1,115.3 L439.0,116.4 L433.3,115.0 L421.1,122.6 L413.4,124.0 L412.8,122.7 L414.3,125.6 L415.5,134.3 L419.8,143.2 L419.1,144.9 L420.6,146.1 L419.8,144.6 L421.0,144.3 L419.1,144.9 L420.6,146.4 L421.3,152.6 L433.0,163.5 L436.3,168.2 L438.3,178.5 L442.6,184.4 L447.9,188.5 L453.1,189.9 L453.9,189.1 L455.6,191.5 L462.4,189.2 L462.0,186.8 L464.3,188.2 L471.4,186.8 L477.3,187.6 L475.6,190.7 L477.1,193.7 L473.4,200.1 L473.6,202.2 L469.2,208.1 L465.5,218.9 L463.6,221.4 L462.0,233.7 L459.5,236.9 L459.1,247.5 L456.0,255.9 L455.4,270.8 L452.5,270.4 L446.3,275.3 L439.9,283.9 L441.9,286.9 L446.6,281.9 L450.7,280.0 L453.3,273.7 L458.3,272.4 L462.9,275.0 L461.8,275.1 L463.7,279.8 L462.8,284.5 L464.4,296.7 L467.9,309.9 L463.5,315.8 L460.8,322.2 L454.1,329.5 L453.1,334.7 L456.1,346.5 L462.3,356.0 L462.7,359.6 L466.5,362.0 L470.2,367.2 L469.1,381.4 L463.8,388.7 L462.7,396.1 L456.7,408.6 L454.1,418.3 L459.6,443.5 L463.5,451.0 L463.3,457.3 L460.0,464.1 L457.8,478.0 L453.3,482.8 L453.4,495.1 L442.9,505.2 L444.3,505.7 L443.8,509.5 L445.6,510.2" fill="none" stroke="#fff" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+<path d="M307.6,132.2 L319.3,139.3 L325.7,138.0 L329.6,140.0 L331.3,143.5 L332.8,142.8 L331.6,146.1 L333.2,147.4 L332.4,145.4 L334.3,146.5 L334.4,145.2 L339.1,144.2 L340.1,142.8 L339.3,141.9 L341.1,140.5 L343.6,142.0 L346.5,140.8 L345.8,141.5 L348.2,141.6 L351.0,139.8 L351.9,140.8 L356.4,140.4 L359.4,136.0 L363.7,128.9 L360.6,114.3 L365.1,104.4 L363.1,94.2 L359.4,89.9 L358.7,86.8 L360.6,80.5 L356.1,74.4 L355.9,69.0 L353.7,65.7 L355.4,62.5 L358.7,60.8 L359.0,56.9 L367.8,60.0 L378.5,55.3 L385.7,55.8 L391.0,61.4 L396.8,62.6 L398.5,66.6 L407.0,66.2 L409.5,67.0 L411.1,69.4 L425.2,75.4 L432.2,75.9 L436.2,77.4 L439.5,75.9 L440.1,76.7 L440.0,78.1 L436.4,77.5 L432.2,75.9 L425.3,75.4 L419.0,72.9 L420.9,77.0 L420.6,80.9 L417.0,82.5 L412.1,82.6 L407.9,86.3 L407.4,88.5 L408.4,84.8 L412.0,82.7 L417.0,82.5 L420.6,80.9 L420.9,77.0 L419.0,72.9 L425.3,75.4 L432.2,75.9 L436.2,77.4 L439.5,75.9 L441.4,81.1 L440.1,85.8 L441.1,93.7 L440.3,98.7 L443.0,107.5 L441.1,115.3 L439.0,116.4 L433.3,115.0 L421.1,122.6 L413.4,124.0 L412.8,122.7 L414.3,125.6 L415.5,134.3 L419.8,143.2 L419.1,144.9 L420.6,146.1 L419.8,144.6 L421.0,144.3 L419.1,144.9 L420.6,146.4 L421.3,152.6 L433.0,163.5 L436.3,168.2 L438.3,178.5 L442.6,184.4 L447.9,188.5 L453.1,189.9 L453.9,189.1 L455.6,191.5 L462.4,189.2 L462.0,186.8 L464.3,188.2 L471.4,186.8 L477.3,187.6 L475.6,190.7 L477.1,193.7 L473.4,200.1 L473.6,202.2 L469.2,208.1 L465.5,218.9 L463.6,221.4 L462.0,233.7 L459.5,236.9 L459.1,247.5 L456.0,255.9 L455.4,270.8 L452.5,270.4 L446.3,275.3 L439.9,283.9 L441.9,286.9 L446.6,281.9 L450.7,280.0 L453.3,273.7 L458.3,272.4 L462.9,275.0 L461.8,275.1 L463.7,279.8 L462.8,284.5 L464.4,296.7 L467.9,309.9 L463.5,315.8 L460.8,322.2 L454.1,329.5 L453.1,334.7 L456.1,346.5 L462.3,356.0 L462.7,359.6 L466.5,362.0 L470.2,367.2 L469.1,381.4 L463.8,388.7 L462.7,396.1 L456.7,408.6 L454.1,418.3 L459.6,443.5 L463.5,451.0 L463.3,457.3 L460.0,464.1 L457.8,478.0 L453.3,482.8 L453.4,495.1 L442.9,505.2 L444.3,505.7 L443.8,509.5 L445.6,510.2" fill="none" stroke="#9b3b2e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M936.1,2048.8 L507.9,1710.8 L205.0,1092.6 L464.4,527.1" fill="none" stroke="#fff" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+<path d="M936.1,2048.8 L507.9,1710.8 L205.0,1092.6 L464.4,527.1" fill="none" stroke="#18263a" stroke-width="2.8" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="206.9" cy="1093.6" r="5" fill="#18263a" stroke="#fff" stroke-width="2"/><text x="194.9" y="1098.6" text-anchor="end" font-size="20" fill="#2b2f35" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Florence</text>
+<circle cx="929.6" cy="2052.0" r="14" fill="#c8102e" stroke="#fff" stroke-width="3.5"/>
+<text x="909.6" y="2018.0" text-anchor="end" font-family="Georgia,serif" font-size="32" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Naples</text>
+<text x="909.6" y="2044.0" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#8a6a2e" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Aug 4–5 · 2 nights</text>
+<circle cx="501.4" cy="1712.8" r="14" fill="#d98c00" stroke="#fff" stroke-width="3.5"/>
+<text x="519.4" y="1720.8" text-anchor="start" font-family="Georgia,serif" font-size="32" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Rome</text>
+<text x="519.4" y="1746.8" text-anchor="start" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#8a6a2e" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Aug 6–8 · 3 nights</text>
+<circle cx="241.8" cy="1277.9" r="14" fill="#2e7d4f" stroke="#fff" stroke-width="3.5"/>
+<text x="259.8" y="1285.9" text-anchor="start" font-family="Georgia,serif" font-size="32" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Tuscany</text>
+<text x="259.8" y="1311.9" text-anchor="start" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#8a6a2e" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Aug 9–12 · 4 nights</text>
+<circle cx="467.1" cy="525.4" r="14" fill="#0f7c8a" stroke="#fff" stroke-width="3.5"/>
+<text x="487.1" y="559.4" text-anchor="start" font-family="Georgia,serif" font-size="32" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Venice</text>
+<text x="487.1" y="585.4" text-anchor="start" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#8a6a2e" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Aug 13 · 1 night</text>
+<circle cx="307.5" cy="132.3" r="14" fill="#5b3fa8" stroke="#fff" stroke-width="3.5"/>
+<text x="325.5" y="140.3" text-anchor="start" font-family="Georgia,serif" font-size="32" fill="#18263a" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Dolomites</text>
+<text x="325.5" y="166.3" text-anchor="start" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#8a6a2e" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Aug 14–18 · 5 nights</text>
+<rect x="933.4" y="2031.6" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 940.4 2038.6)"/>
+<text x="954.4" y="2028.6" text-anchor="start" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Fly in: Naples</text>
+<rect x="464.7" y="498.0" width="14" height="14" fill="#3b4452" stroke="#fff" stroke-width="2.5" transform="rotate(45 471.7 505.0)"/>
+<text x="487.7" y="499.0" text-anchor="start" font-size="19" fill="#3b4452" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Fly home: Venice</text>
+<text x="84.6" y="1482.5" text-anchor="middle" font-size="22" font-style="italic" letter-spacing="3" fill="#4d6a86" opacity=".85">Tyrrhenian Sea</text>
+<text x="846.2" y="1151.4" text-anchor="middle" font-size="22" font-style="italic" letter-spacing="3" fill="#4d6a86" opacity=".85">Adriatic Sea</text>
+<g transform="translate(1044 70)" fill="#18263a"><path d="M0,-28 L11,10 L0,3 L-11,10 Z"/><text y="36" text-anchor="middle" font-size="20" font-family="Georgia,serif">N</text></g>
+<g font-size="17" fill="#2b2f35"><rect x="736" y="2109" width="328" height="50" rx="5" fill="#f7f6f2" fill-opacity=".85"/><line x1="749.7" y1="2143" x2="1050.0" y2="2143" stroke="#2b2f35" stroke-width="3"/><line x1="749.7" y1="2136" x2="749.7" y2="2150" stroke="#2b2f35" stroke-width="3"/><line x1="1050.0" y1="2136" x2="1050.0" y2="2150" stroke="#2b2f35" stroke-width="3"/><text x="749.7" y="2131">0</text><text x="1050.0" y="2131" text-anchor="end">100 km</text></g>
+<text x="12" y="2181" font-size="14" fill="#4a4f57" paint-order="stroke" stroke="#f7f6f2" stroke-width="7" stroke-linejoin="round">Relief: Esri, USGS · Roads: © OpenStreetMap contributors</text>
+</svg>
+    </div>
+  </div>
+</div></section>
+
+<section class="days"><div class="col">
+  <div class="sh"><span class="kicker">Itinerary</span><h2>Day by day</h2></div>
+  <div class="it">
+  <div class="r hd"><span>Day</span><span>Plan and overnight</span><span>Highlights</span></div>
+<div class="r"><span class="d" style="color:#c8102e">1</span><div><h3>Arrival in Naples</h3><span class="ov">Wed Aug 4 · Overnight · Naples</span></div><p><span class="n" style="background:#c8102e">1</span>Lungomare and Castel dell'Ovo</p></div>
+<div class="r"><span class="d" style="color:#c8102e">2</span><div><h3>Pompeii and Vesuvius</h3><span class="ov">Thu Aug 5 · Overnight · Naples</span></div><p><span class="n" style="background:#c8102e">2</span>Pompeii archaeological park <span class="n" style="background:#c8102e">3</span>Vesuvius crater <span class="n" style="background:#c8102e">4</span>MANN</p></div>
+<div class="r"><span class="d" style="color:#d98c00">3</span><div><h3>Train to Rome; Vatican by night</h3><span class="ov">Fri Aug 6 · Overnight · Rome</span></div><p><span class="n" style="background:#d98c00">1</span>Pantheon, Navona, Trevi <span class="n" style="background:#d98c00">2</span>Vatican Museums and St Peter's</p></div>
+<div class="r"><span class="d" style="color:#d98c00">4</span><div><h3>Ancient Rome</h3><span class="ov">Sat Aug 7 · Overnight · Rome</span></div><p><span class="n" style="background:#d98c00">3</span>Colosseum, Forum and Palatine <span class="n" style="background:#d98c00">4</span>Capitoline Hill viewpoint <span class="n" style="background:#d98c00">5</span>Trastevere and Gianicolo</p></div>
+<div class="r"><span class="d" style="color:#d98c00">5</span><div><h3>St Peter's, Borghese, the girls' choice</h3><span class="ov">Sun Aug 8 · Overnight · Rome</span></div><p><span class="n" style="background:#d98c00">2</span>Vatican Museums and St Peter's <span class="n" style="background:#d98c00">6</span>Borghese Gallery and gardens</p></div>
+<div class="r"><span class="d" style="color:#2e7d4f">6</span><div><h3>Train to Florence; van; into the hills</h3><span class="ov">Mon Aug 9 · Overnight · Tuscany</span></div><p>Frecciarossa 90 minutes, tram to the airport for the 9-seat van, supermarket stop, 45–60 minutes to the farm.</p></div>
+<div class="r"><span class="d" style="color:#2e7d4f">7</span><div><h3>Florence</h3><span class="ov">Tue Aug 10 · Overnight · Tuscany</span></div><p><span class="n" style="background:#2e7d4f">1</span>Florence</p></div>
+<div class="r"><span class="d" style="color:#2e7d4f">8</span><div><h3>Siena and a hill town</h3><span class="ov">Wed Aug 11 · Overnight · Tuscany</span></div><p><span class="n" style="background:#2e7d4f">2</span>Siena <span class="n" style="background:#2e7d4f">3</span>San Gimignano <span class="n" style="background:#2e7d4f">4</span>Pienza <span class="n" style="background:#2e7d4f">5</span>Montepulciano</p></div>
+<div class="r"><span class="d" style="color:#2e7d4f">9</span><div><h3>Cooking class and rest day</h3><span class="ov">Thu Aug 12 · Overnight · Tuscany</span></div><p><span class="n" style="background:#2e7d4f">6</span>Monteriggioni</p></div>
+<div class="r"><span class="d" style="color:#0f7c8a">10</span><div><h3>Van back; train to Venice</h3><span class="ov">Fri Aug 13 · Overnight · Venice</span></div><p><span class="n" style="background:#0f7c8a">1</span>Rialto bridge and market <span class="n" style="background:#0f7c8a">2</span>Dorsoduro and the Zattere <span class="n" style="background:#0f7c8a">3</span>Piazza San Marco</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">11</span><div><h3>Dawn Venice; drive to Val Gardena</h3><span class="ov">Sat Aug 14 · Overnight · Val Gardena</span></div><p><span class="n" style="background:#0f7c8a">3</span>Piazza San Marco</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">12</span><div><h3>Ferragosto on the Alpe di Siusi</h3><span class="ov">Sun Aug 15 · Overnight · Val Gardena</span></div><p><span class="n" style="background:#5b3fa8">1</span>Alpe di Siusi</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">13</span><div><h3>Seceda</h3><span class="ov">Mon Aug 16 · Overnight · Val Gardena</span></div><p><span class="n" style="background:#5b3fa8">2</span>Seceda ridgeline</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">14</span><div><h3>Tre Cime di Lavaredo</h3><span class="ov">Tue Aug 17 · Overnight · Val Gardena</span></div><p><span class="n" style="background:#5b3fa8">3</span>Tre Cime di Lavaredo <span class="n" style="background:#5b3fa8">4</span>Lago di Misurina <span class="n" style="background:#5b3fa8">5</span>Cortina d'Ampezzo</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">15</span><div><h3>Via ferrata and Passo Gardena</h3><span class="ov">Wed Aug 18 · Overnight · Val Gardena</span></div><p><span class="n" style="background:#5b3fa8">6</span>Selva and Passo Gardena</p></div>
+<div class="r"><span class="d" style="color:#5b3fa8">16</span><div><h3>Braies at dawn; drive to Venice</h3><span class="ov">Thu Aug 19 · Overnight · Venice airport</span></div><p><span class="n" style="background:#5b3fa8">7</span>Lago di Braies <span class="n" style="background:#5b3fa8">5</span>Cortina d'Ampezzo</p></div>
+<div class="r"><span class="d" style="color:#0f7c8a">17</span><div><h3>Home</h3><span class="ov">Fri Aug 20 · Fly home</span></div><p>Van back at Marco Polo (VCE) by 08:30; the flight home leaves late morning and lands in Salt Lake City that night.</p></div>
+  </div>
+  <p class="print-only">Full day plans, maps, and booking notes for each region: andrewsouth.github.io/italy-family-2027</p>
+</div></section>
+
+<section class="regsec"><div class="col">
+  <div class="sh"><span class="kicker">Five regions</span><h2>Where we'll be</h2></div>
+  <div class="regions">
+    <a class="reg" href="naples.html" style="--c:#c8102e"><img src="images/pompeii.jpg" alt="The forum at Pompeii with Vesuvius behind"><div class="tx"><span class="when">Days 1 and 2</span><h3>Naples</h3><p>Land, walk the waterfront, eat pizza where it was invented. Then Pompeii at opening time and the crater of Vesuvius.</p></div></a>
+    <a class="reg" href="rome.html" style="--c:#d98c00"><img src="images/colosseum.jpg" alt="The Colosseum at dusk"><div class="tx"><span class="when">Days 3 to 5</span><h3>Rome</h3><p>The Vatican on a Friday night, the Colosseum at 8:30, St Peter's dome at dawn, and long siestas in between.</p></div></a>
+    <a class="reg" href="tuscany.html" style="--c:#2e7d4f"><img src="images/sangimignano.jpg" alt="The towers of San Gimignano at sunset"><div class="tx"><span class="when">Days 6 to 9</span><h3>Tuscany</h3><p>A farm with a pool. Florence's dome and David, Siena's Campo, a hill town, and a pasta class.</p></div></a>
+    <a class="reg" href="venice.html" style="--c:#0f7c8a"><img src="images/sanmarco.jpg" alt="San Marco from the water"><div class="tx"><span class="when">Day 10</span><h3>Venice</h3><p>One night, at the two hours that count: the Grand Canal at evening and an empty San Marco at dawn.</p></div></a>
+    <a class="reg wide" href="dolomites.html" style="--c:#5b3fa8"><img src="images/braies.jpg" alt="Lago di Braies"><div class="tx"><span class="when">Days 11 to 16</span><h3>The Dolomites</h3><p>Five nights in Ortisei. The Alpe di Siusi meadow, the Seceda ridge, the Tre Cime loop, a beginner via ferrata, and Lago di Braies at dawn on the way out.</p></div></a>
+  </div>
+</div></section>
+
+<section class="booksec"><div class="col">
+  <div class="sh"><span class="kicker">Don't miss these</span><h2>The bookings that sell out</h2></div>
+  <div class="bk">
+    <div><b>April 2027</b><span>Seceda lift slot, Tre Cime toll road, via ferrata guide</span></div>
+    <div><b>About 4 months out</b><span>Fast trains: Naples, Rome, Florence, Venice</span></div>
+    <div><b>60 days out</b><span>Vatican Museums, Friday night</span></div>
+    <div><b>A month or more out</b><span>Florence Duomo dome climb; Pompeii named tickets</span></div>
+    <div><b>Exactly 30 days out</b><span>Colosseum at 8:30 (minutes, not hours); Vesuvius crater</span></div>
+    <div><b>About 10 days out</b><span>Borghese Gallery</span></div>
+  </div>
+  <p class="bknote">Dates assume the August plan; the full booking calendar and costs are on the plan page.</p>
+</div></section>
+
+<footer class="closing"><div class="col">
+  <h2>South to north, warm to cool</h2>
+  <p>Ancient cities first, while everyone is fresh; a farm to rest in the middle; the mountains at the end. Seventeen days, five regions, one family.</p>
+  <p class="cta"><a href="plan.html">Plan, dates, and costs</a><a href="links.html">Maps and booking links</a></p>
+</div></footer>
+<div class="col credits">Photos from Wikimedia Commons. Seceda (cover): <a href="https://commons.wikimedia.org/wiki/File:Odle,_Puez,_Sella_and_Langkofel_groups_from_Seceda,_South_Tyrol.jpg">NorbertNagel</a>, CC BY-SA 4.0; Grand Canal and Rialto: <a href="https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto,_Venice_-_September_2017.jpg">Martin Falbisoner</a>, CC BY-SA 4.0; Pompeii forum: <a href="https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg">Commonists</a>, CC BY-SA 4.0; Colosseum: <a href="https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg">Diliff</a>, CC BY-SA 2.5; San Gimignano: <a href="https://commons.wikimedia.org/wiki/File:The_Towers_of_San_Gimignano_at_Sunset_from_the_Rocca_of_Montestaffoli.jpg">Julian Lupyan</a>, CC0; San Marco: <a href="https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_from_Giudecca_Canal.jpg">kallerna</a>, CC BY-SA 4.0; Lago di Braies: <a href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_3.jpg">kallerna</a>, CC BY-SA 4.0. Maps: relief by Esri and USGS; roads © OpenStreetMap contributors.</div>
+</body>
+</html>

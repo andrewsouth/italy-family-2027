@@ -1,0 +1,215 @@
+<meta charset="utf-8">
+<title>Italy 2027 · The South family</title>
+<style>
+/* Tour page: a photo cover, the trip at a glance with the route map, the 17-day itinerary, a card per region, and a closing banner.
+   Print layout: three letter pages (cover and map; itinerary; regions), printed to the brochure PDF by tools/render.py. */
+:root{
+  --paper:#f5f6f3; --ink:#002E5D; --fg:#1F1F1F; --muted:#4A4A4A; --rule:#d9dcd6; --gold:#a5803c; --card:#ffffff;
+  --display:Georgia,"Times New Roman",serif; --body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161d; --ink:#b9d2ee; --fg:#e6e8ea; --muted:#a6aeb8; --rule:#2a333e; --gold:#d6b06a; --card:#18202a; color-scheme:dark}}
+body{background:var(--paper);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.col{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:normal;text-wrap:balance;margin:0}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+
+.cover{position:relative;color:#f4f3ee;background:#1b2430 url("{{photo:cover}}") center 45%/cover no-repeat;min-height:min(80vh,640px);display:flex;align-items:flex-end}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,30,.05) 25%,rgba(14,20,30,.35) 55%,rgba(14,20,30,.85) 100%)}
+.cover .col{position:relative;width:100%;padding-block:120px 34px}
+.cover .kicker{color:#f1d9a6}
+.cover h1{font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin-top:10px;letter-spacing:-.01em;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cover h1 span{display:block;font-style:italic;font-size:.5em;color:#efe0bd;margin-top:10px;letter-spacing:0}
+.tagline{margin:18px 0 0;font-size:.9rem;letter-spacing:.06em;color:#dfe3e7}
+.tagline b{font-weight:normal;margin:0 8px;color:#f1d9a6}
+.who{margin:8px 0 0;font-size:.85rem;color:#c9d0d8}
+.credit-on{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:8px;font-size:.62rem;color:rgba(255,255,255,.6)}
+.getpdf{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 16px;border-radius:4px;background:#d6b06a;color:#18263a;font-size:.9rem;font-weight:bold;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.getpdf:hover{background:#e3c58a}
+.getpdf small{font-weight:normal;opacity:.75}
+
+section{padding-block:44px 6px}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sh h2{font-size:1.75rem;color:var(--ink)}
+.sh .kicker{color:var(--gold);white-space:nowrap}
+.sh::after{content:"";flex:1;border-top:1px solid var(--rule);transform:translateY(-6px)}
+
+.datebox{background:#fff4e0;color:#5a3a00;border-left:4px solid #d98c00;border-radius:4px;padding:10px 14px;font-size:.92rem;margin:0 0 18px}
+.datebox a{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .datebox{background:#2b2214;color:#f0d9a8}}
+
+.glancewrap{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.glance{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.glance div{background:var(--card);padding:11px 14px;display:grid;gap:2px;min-width:0}
+.glance span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.glance b{font-family:var(--display);font-weight:normal;font-size:1.08rem;color:var(--ink)}
+.glance small{font-size:.8rem;color:var(--muted)}
+.legend{display:grid;gap:6px;font-size:.84rem;margin-top:14px}
+.legend a{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none}
+.legend a:hover{text-decoration:underline}
+.legend i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);flex:none}
+.legend .ln{display:inline-block;width:22px;border-top:3px solid #9b3b2e;flex:none}
+.legend .tr{border-top:3px dotted #18263a}
+.map{border-radius:4px;overflow:hidden;border:1px solid var(--rule);background:#e9e8e3}
+.map svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.glancewrap{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}}
+
+.it{border-top:2px solid var(--ink)}
+.it .r{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.5fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.it .hd{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 0}
+.it .d{font-family:var(--display);font-style:italic;font-size:1.25rem;font-weight:bold}
+.it h3{font-size:1.04rem;color:var(--ink)}
+.it .ov{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.it p{margin:0;font-size:.88rem;color:var(--muted)}
+.n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--display);font-size:.66rem;margin:0 4px 0 8px;vertical-align:1px}
+.it p .n:first-child{margin-left:0}
+@media (max-width:600px){.it .hd{display:none}.it .r{grid-template-columns:38px minmax(0,1fr)}.it p{grid-column:2}}
+
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reg{background:var(--card);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;display:grid;grid-template-rows:auto 1fr;border-top:5px solid var(--c)}
+.reg img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.reg .tx{padding:12px 15px 16px}
+.reg .when{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:bold}
+.reg h3{font-size:1.3rem;color:var(--ink);margin:3px 0 6px}
+.reg p{margin:0;font-size:.88rem;color:var(--muted)}
+.reg:hover h3{text-decoration:underline}
+.reg.wide{grid-column:span 2;grid-template-columns:1.2fr 1fr;grid-template-rows:none}
+.reg.wide img{aspect-ratio:auto;height:100%}
+@media (max-width:760px){.regions{grid-template-columns:1fr 1fr}.reg.wide{grid-column:1/-1}}
+@media (max-width:520px){.regions{grid-template-columns:1fr}.reg.wide{grid-template-columns:1fr}.reg.wide img{aspect-ratio:3/2}}
+
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.bk div{background:var(--card);padding:11px 14px;display:grid;gap:3px}
+.bk b{font-family:var(--display);font-weight:normal;color:var(--ink);font-size:1.02rem}
+.bk span{font-size:.86rem;color:var(--muted)}
+.bknote{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:640px){.bk{grid-template-columns:1fr}}
+.closing{position:relative;margin-top:48px;color:#f4f3ee;background:#1b2430 url("{{photo:closing}}") center 50%/cover no-repeat}
+.closing::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,30,.8),rgba(14,20,30,.25))}
+.closing .col{position:relative;padding-block:70px 64px}
+.closing h2{font-size:clamp(1.8rem,5vw,2.6rem);font-style:italic}
+.closing p{margin:10px 0 0;color:#dfe3e7;max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{color:#f4f3ee;text-decoration:none;border:1px solid rgba(244,243,238,.6);border-radius:99px;padding:8px 16px;font-size:.9rem}
+.cta a:hover{background:rgba(244,243,238,.15)}
+.credits{font-size:.68rem;color:var(--muted);padding-block:14px 30px;line-height:1.6}
+.credits a{color:inherit}
+.print-only{display:none}
+
+/* print: three letter pages */
+@page{size:letter;margin:.35in}
+@media print{
+  :root,:root:not([data-theme="light"]){--paper:#fff;--ink:#002E5D;--fg:#1F1F1F;--muted:#4A4A4A;--rule:#d9dcd6;--gold:#a5803c;--card:#f4f4f1;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:9pt;line-height:1.35;background:#fff}
+  .col{max-width:none;padding:0}
+  .cover{min-height:0;height:2.3in;background-position:center 40%;border-radius:3px;overflow:hidden}
+  .cover .col{padding:0 .3in .2in}
+  .cover h1{font-size:34pt}
+  .tagline{margin-top:6px;font-size:8.5pt}.who{font-size:8pt;margin-top:4px}
+  .getpdf,.datebox a.more{display:none}
+  section{padding:0}
+  .sh{margin:0 0 5px}.sh h2{font-size:15pt}
+  #route{margin-top:.12in}
+  .datebox{font-size:7.5pt;padding:5px 8px;margin-bottom:6px}
+  .glancewrap{grid-template-columns:2.1in 1fr;gap:.18in}
+  .glance div{padding:5px 8px}
+  .glance b{font-size:10pt}.glance small{font-size:7pt}.glance span{font-size:6pt}
+  .legend{font-size:7.5pt;gap:3px;margin-top:8px}
+  .map{height:6.75in;width:3.4in;justify-self:center}
+  .map svg{height:100%;width:auto}
+  .days{break-before:page}
+  .it .r{padding:3.5px 0;gap:2px 12px;grid-template-columns:.4in minmax(0,1.25fr) minmax(0,1.6fr)}
+  .it .hd{padding:3px 0;font-size:6.5pt}
+  .it h3{font-size:9.5pt}.it .d{font-size:11pt}.it .ov{font-size:7pt}.it p{font-size:8pt}
+  .n{width:13px;height:13px;font-size:6pt}
+  .regsec{break-before:page}
+  .regions{grid-template-columns:repeat(4,1fr);gap:8px}
+  .reg{break-inside:avoid;border-top-width:3px}
+  .reg img{aspect-ratio:2/1}
+  .reg img{aspect-ratio:4/3}.reg .tx{padding:6px 8px 8px}.reg .when{font-size:6pt}.reg h3{font-size:11pt;margin:1px 0 3px}.reg p{font-size:8pt;line-height:1.3}
+  .reg.wide{grid-column:span 4;grid-template-columns:1.4fr 1fr}
+  .reg.wide img{aspect-ratio:auto;height:2.6in}
+  .booksec{margin-top:.18in}
+  .bk div{padding:6px 9px}.bk b{font-size:10pt}.bk span{font-size:8pt}.bknote{font-size:7.5pt}
+  .closing{display:none}
+  .print-only{display:block;font-size:8pt;color:var(--muted);margin-top:8px}
+  .credits{font-size:5.5pt;line-height:1.3;padding:6px 0 0}
+  .credit-on{font-size:6pt}
+}
+</style>
+{{nav}}
+
+<header class="cover"><div class="col">
+  <p class="kicker">The South family · Italy · 2027</p>
+  <h1>Italy, South to North<span>Naples to the Dolomites in sixteen nights</span></h1>
+  <p class="tagline">Naples<b>·</b>Rome<b>·</b>Tuscany<b>·</b>Venice<b>·</b>Dolomites</p>
+  <p class="who">Andrew, Courtenay, Claire, Kate, Rachel, and Lily</p>
+  <a class="getpdf" href="italy-2027-brochure.pdf" target="_blank" rel="noopener">View the brochure <small>PDF, 3 pages · opens in a new tab</small></a>
+</div><span class="credit-on">Seceda, Val Gardena</span></header>
+
+<section id="route"><div class="col">
+  <div class="sh"><span class="kicker">The route</span><h2>At a glance</h2></div>
+  <p class="datebox"><b>Dates aren't final.</b> This page shows the August 4 to 20 plan. A June 12 to 26 window is also on the table, and it's better for the Dolomites. <a class="more" href="plan.html#dates">Compare the two</a></p>
+  <div class="glancewrap">
+    <div>
+      <div class="glance">
+        <div><span>Length</span><b>17 days, 16 nights</b><small>Aug 4 to 20, 2027 (or June)</small></div>
+        <div><span>Travelers</span><b>Six</b><small>Two parents and four girls</small></div>
+        <div><span>Fly in, fly home</span><b>Naples, Venice</b><small>Open-jaw from Salt Lake City</small></div>
+        <div><span>Getting around</span><b>Fast trains, then a van</b><small>9 seats, in Tuscany and the Dolomites</small></div>
+        <div><span>Highest walk</span><b>Seceda, 2,500 m</b><small>About 8,200 ft</small></div>
+      </div>
+      <div class="legend">
+        <a href="naples.html"><i style="background:#c8102e"></i>Naples · 2 nights</a>
+        <a href="rome.html"><i style="background:#d98c00"></i>Rome · 3 nights</a>
+        <a href="tuscany.html"><i style="background:#2e7d4f"></i>Tuscany · 4 nights</a>
+        <a href="venice.html"><i style="background:#0f7c8a"></i>Venice · 1 night (+1 by the airport)</a>
+        <a href="dolomites.html"><i style="background:#5b3fa8"></i>Dolomites · 5 nights</a>
+        <span><span class="ln tr"></span> Fast trains &nbsp; <span class="ln"></span> Van</span>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Relief map of Italy from Naples to the Dolomites: trains from Naples to Rome, Florence and Venice; a van to a Tuscan farm; and a van loop from Venice to the Dolomites and back">
+    {{map:overview}}
+    </div>
+  </div>
+</div></section>
+
+<section class="days"><div class="col">
+  <div class="sh"><span class="kicker">Itinerary</span><h2>Day by day</h2></div>
+  <div class="it">
+  {{itinerary}}
+  </div>
+  <p class="print-only">Full day plans, maps, and booking notes for each region: andrewsouth.github.io/italy-family-2027</p>
+</div></section>
+
+<section class="regsec"><div class="col">
+  <div class="sh"><span class="kicker">Five regions</span><h2>Where we'll be</h2></div>
+  <div class="regions">
+    <a class="reg" href="naples.html" style="--c:#c8102e"><img src="{{photo:pompeii}}" alt="The forum at Pompeii with Vesuvius behind"><div class="tx"><span class="when">Days 1 and 2</span><h3>Naples</h3><p>Land, walk the waterfront, eat pizza where it was invented. Then Pompeii at opening time and the crater of Vesuvius.</p></div></a>
+    <a class="reg" href="rome.html" style="--c:#d98c00"><img src="{{photo:colosseum}}" alt="The Colosseum at dusk"><div class="tx"><span class="when">Days 3 to 5</span><h3>Rome</h3><p>The Vatican on a Friday night, the Colosseum at 8:30, St Peter's dome at dawn, and long siestas in between.</p></div></a>
+    <a class="reg" href="tuscany.html" style="--c:#2e7d4f"><img src="{{photo:sangimignano}}" alt="The towers of San Gimignano at sunset"><div class="tx"><span class="when">Days 6 to 9</span><h3>Tuscany</h3><p>A farm with a pool. Florence's dome and David, Siena's Campo, a hill town, and a pasta class.</p></div></a>
+    <a class="reg" href="venice.html" style="--c:#0f7c8a"><img src="{{photo:sanmarco}}" alt="San Marco from the water"><div class="tx"><span class="when">Day 10</span><h3>Venice</h3><p>One night, at the two hours that count: the Grand Canal at evening and an empty San Marco at dawn.</p></div></a>
+    <a class="reg wide" href="dolomites.html" style="--c:#5b3fa8"><img src="{{photo:braies}}" alt="Lago di Braies"><div class="tx"><span class="when">Days 11 to 16</span><h3>The Dolomites</h3><p>Five nights in Ortisei. The Alpe di Siusi meadow, the Seceda ridge, the Tre Cime loop, a beginner via ferrata, and Lago di Braies at dawn on the way out.</p></div></a>
+  </div>
+</div></section>
+
+<section class="booksec"><div class="col">
+  <div class="sh"><span class="kicker">Don't miss these</span><h2>The bookings that sell out</h2></div>
+  <div class="bk">
+    <div><b>April 2027</b><span>Seceda lift slot, Tre Cime toll road, via ferrata guide</span></div>
+    <div><b>About 4 months out</b><span>Fast trains: Naples, Rome, Florence, Venice</span></div>
+    <div><b>60 days out</b><span>Vatican Museums, Friday night</span></div>
+    <div><b>A month or more out</b><span>Florence Duomo dome climb; Pompeii named tickets</span></div>
+    <div><b>Exactly 30 days out</b><span>Colosseum at 8:30 (minutes, not hours); Vesuvius crater</span></div>
+    <div><b>About 10 days out</b><span>Borghese Gallery</span></div>
+  </div>
+  <p class="bknote">Dates assume the August plan; the full booking calendar and costs are on the plan page.</p>
+</div></section>
+
+<footer class="closing"><div class="col">
+  <h2>South to north, warm to cool</h2>
+  <p>Ancient cities first, while everyone is fresh; a farm to rest in the middle; the mountains at the end. Seventeen days, five regions, one family.</p>
+  <p class="cta"><a href="plan.html">Plan, dates, and costs</a><a href="links.html">Maps and booking links</a></p>
+</div></footer>
+<div class="col credits">{{credits}}</div>

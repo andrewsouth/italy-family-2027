@@ -1,0 +1,38 @@
+{
+ "naples": {
+  "nap-lungomare": 1,
+  "pompeii": 2,
+  "vesuvius": 3,
+  "nap-mann": 4
+ },
+ "rome": {
+  "pantheon": 1,
+  "vatican": 2,
+  "colosseum": 3,
+  "capitoline": 4,
+  "trastevere": 5,
+  "borghese": 6
+ },
+ "tuscany": {
+  "florence": 1,
+  "siena": 2,
+  "san-gimignano": 3,
+  "pienza": 4,
+  "montepulciano": 5,
+  "monteriggioni": 6
+ },
+ "venice": {
+  "rialto": 1,
+  "zattere": 2,
+  "san-marco": 3
+ },
+ "dolomites": {
+  "alpe-di-siusi": 1,
+  "seceda": 2,
+  "tre-cime": 3,
+  "misurina": 4,
+  "cortina": 5,
+  "passo-gardena": 6,
+  "braies": 7
+ }
+}

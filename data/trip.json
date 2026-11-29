@@ -1,0 +1,815 @@
+{
+ "slug": "italy-2027",
+ "title": "Italy 2027",
+ "subtitle": "Naples · Rome · Tuscany · Venice · Dolomites",
+ "status": "planning",
+ "start": "2027-08-04",
+ "end": "2027-08-20",
+ "tags": [
+  "family"
+ ],
+ "countries": [
+  "IT"
+ ],
+ "travelers": [
+  "Andrew",
+  "Courtenay",
+  "Claire",
+  "Kate",
+  "Rachel",
+  "Lily"
+ ],
+ "summary": "Sixteen nights south to north: land in Naples while everyone is fresh, take Rome before the Ferragosto exodus, decompress at a Tuscan farm, pass through Venice for one night, finish in the cool of the Dolomites, fly home from Venice.\n\n**Dates are not final.** A June 12–26 window is under active consideration and is materially better for the Dolomites segment — rifugi open June 10–20, late June is peak alpine wildflower, crowds and prices are well below August, and daylight runs an hour longer. Flip `start`/`end` and shift the `date` fields in `days` if June wins.",
+ "center": [
+  12.3,
+  43.2
+ ],
+ "zoom": 5.4,
+ "layers": {
+  "naples": {
+   "label": "Naples · Aug 4–5",
+   "color": "#c8102e"
+  },
+  "rome": {
+   "label": "Rome · Aug 6–8",
+   "color": "#d98c00"
+  },
+  "tuscany": {
+   "label": "Tuscany · Aug 9–12",
+   "color": "#2e7d4f"
+  },
+  "venice": {
+   "label": "Venice · Aug 13",
+   "color": "#0f7c8a"
+  },
+  "dolomites": {
+   "label": "Dolomites · Aug 14–19",
+   "color": "#5b3fa8"
+  },
+  "transport": {
+   "label": "Airports and stations",
+   "color": "#3b4452"
+  }
+ },
+ "places": [
+  {
+   "id": "nap-airport",
+   "name": "Capodichino airport (NAP)",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 40.884,
+   "lon": 14.29,
+   "note": "Arrival. Alibus or a pre-booked 8-seat transfer into town."
+  },
+  {
+   "id": "nap-apartment",
+   "name": "Naples apartment",
+   "layer": "naples",
+   "kind": "lodging",
+   "lat": 40.842,
+   "lon": 14.245,
+   "note": "Chiaia (calmer, near the waterfront) or Centro Storico (louder, walkable to everything)."
+  },
+  {
+   "id": "nap-lungomare",
+   "name": "Lungomare and Castel dell'Ovo",
+   "layer": "naples",
+   "kind": "sight",
+   "lat": 40.828,
+   "lon": 14.247,
+   "note": "Arrival-day walk to beat jet lag."
+  },
+  {
+   "id": "nap-mann",
+   "name": "MANN — National Archaeological Museum",
+   "layer": "naples",
+   "kind": "sight",
+   "lat": 40.853,
+   "lon": 14.251,
+   "note": "Where Pompeii's mosaics and frescoes actually are. Closed Tuesdays.",
+   "booking": {
+    "required": false,
+    "price": "€20 adult, under-18 free"
+   }
+  },
+  {
+   "id": "nap-centrale",
+   "name": "Napoli Centrale / Garibaldi",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 40.852,
+   "lon": 14.272,
+   "note": "Campania Express to Pompeii; Frecciarossa to Rome."
+  },
+  {
+   "id": "ercolano",
+   "name": "Ercolano Scavi",
+   "layer": "naples",
+   "kind": "transport",
+   "lat": 40.806,
+   "lon": 14.35,
+   "note": "Vesuvio Express shuttle to the crater leaves from here."
+  },
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius crater",
+   "layer": "naples",
+   "kind": "sight",
+   "lat": 40.821,
+   "lon": 14.426,
+   "note": "No private cars at the top. Last August entry 18:00.",
+   "booking": {
+    "required": true,
+    "opens": "30 days before",
+    "price": "~€12 pp",
+    "url": "https://www.vesuvionline.net/",
+    "note": "Online only, no box office."
+   }
+  },
+  {
+   "id": "pompeii",
+   "name": "Pompeii archaeological park",
+   "layer": "naples",
+   "kind": "sight",
+   "lat": 40.749,
+   "lon": 14.489,
+   "note": "Enter at 9:00 opening. Three hours covers the Forum, baths, amphitheatre and Garden of the Fugitives.",
+   "booking": {
+    "required": true,
+    "opens": "well ahead; daily cap 20,000",
+    "price": "€20 adult, under-18 free",
+    "url": "https://pompeiisites.org/",
+    "note": "Named tickets. Morning slot is 9:00–13:00."
+   }
+  },
+  {
+   "id": "rome-apartment",
+   "name": "Rome apartment",
+   "layer": "rome",
+   "kind": "lodging",
+   "lat": 41.895,
+   "lon": 12.474,
+   "note": "Monti, Campo de' Fiori or near Piazza Navona. Confirm air conditioning explicitly."
+  },
+  {
+   "id": "colosseum",
+   "name": "Colosseum, Forum and Palatine",
+   "layer": "rome",
+   "kind": "sight",
+   "lat": 41.89,
+   "lon": 12.492,
+   "note": "First 8:30 entry. Full Experience adds the arena floor and underground.",
+   "booking": {
+    "required": true,
+    "opens": "exactly 30 days before, slot by slot at Rome time",
+    "price": "€18 / €24 Full Experience; under-18 free but still named",
+    "url": "https://ticketing.colosseo.it/",
+    "note": "Summer Full Experience slots go within minutes. Set an alarm."
+   }
+  },
+  {
+   "id": "vatican",
+   "name": "Vatican Museums and St Peter's",
+   "layer": "rome",
+   "kind": "sight",
+   "lat": 41.906,
+   "lon": 12.454,
+   "note": "Friday-night summer opening is the heat-and-crowd solution. Dome climb separately at 07:30.",
+   "booking": {
+    "required": true,
+    "opens": "60 days before",
+    "price": "€25 adult, €13 ages 6–18",
+    "url": "https://tickets.museivaticani.va/",
+    "note": "Friday night is online-only. Closed Sundays."
+   }
+  },
+  {
+   "id": "pantheon",
+   "name": "Pantheon, Navona, Trevi",
+   "layer": "rome",
+   "kind": "sight",
+   "lat": 41.899,
+   "lon": 12.477,
+   "note": "The wander loop. Pantheon now ~€5, book online."
+  },
+  {
+   "id": "trastevere",
+   "name": "Trastevere and Gianicolo",
+   "layer": "rome",
+   "kind": "food",
+   "lat": 41.888,
+   "lon": 12.469,
+   "note": "Dinner, then the hill for the city view at sunset."
+  },
+  {
+   "id": "borghese",
+   "name": "Borghese Gallery and gardens",
+   "layer": "rome",
+   "kind": "sight",
+   "lat": 41.914,
+   "lon": 12.492,
+   "note": "Bernini and Caravaggio in two-hour slots; bikes in the gardens for everyone else.",
+   "booking": {
+    "required": true,
+    "opens": "~10 days before",
+    "price": "€18 incl. fee; under-18 €2",
+    "note": "No walk-ins. Summer slots sell out within hours."
+   }
+  },
+  {
+   "id": "termini",
+   "name": "Roma Termini",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 41.901,
+   "lon": 12.501
+  },
+  {
+   "id": "capitoline",
+   "name": "Capitoline Hill viewpoint",
+   "layer": "rome",
+   "kind": "sight",
+   "lat": 41.893,
+   "lon": 12.483,
+   "note": "Best free look down over the Forum, late afternoon."
+  },
+  {
+   "id": "flr-airport",
+   "name": "Florence airport (FLR)",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 43.81,
+   "lon": 11.203,
+   "note": "Van pickup and return here — keeps the van out of the ZTL entirely."
+  },
+  {
+   "id": "villa-costanza",
+   "name": "Villa Costanza park-and-ride",
+   "layer": "tuscany",
+   "kind": "transport",
+   "lat": 43.755,
+   "lon": 11.19,
+   "note": "A1 exit, €5 for the day, T2 tram 20 minutes into the centre."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.773,
+   "lon": 11.256,
+   "note": "Duomo dome climb at the booked slot, Accademia for David, Oltrarno, Piazzale Michelangelo at 18:00.",
+   "booking": {
+    "required": true,
+    "opens": "book ≥1 month ahead",
+    "price": "Brunelleschi Pass €30 adult, €12 ages 7–14",
+    "url": "https://duomo.firenze.it/",
+    "note": "Dome slot is mandatory and sells out weeks ahead in summer."
+   }
+  },
+  {
+   "id": "agriturismo",
+   "name": "Agriturismo base",
+   "layer": "tuscany",
+   "kind": "lodging",
+   "lat": 43.22,
+   "lon": 11.4,
+   "note": "With pool, south of Siena or in Chianti. **Position is a placeholder** — update once the farm is chosen. Many enforce Saturday-to-Saturday in August."
+  },
+  {
+   "id": "siena",
+   "name": "Siena",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.318,
+   "lon": 11.33,
+   "note": "Campo, Duomo, Torre del Mangia. Park outside the ZTL. Palio is Aug 16."
+  },
+  {
+   "id": "san-gimignano",
+   "name": "San Gimignano",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.468,
+   "lon": 11.043,
+   "note": "Towers and Gelateria Dondoli. Option A for the hill-town day."
+  },
+  {
+   "id": "pienza",
+   "name": "Pienza",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.077,
+   "lon": 11.679,
+   "note": "Pecorino and the view from the walls. Option B, with Montepulciano."
+  },
+  {
+   "id": "montepulciano",
+   "name": "Montepulciano",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.093,
+   "lon": 11.781,
+   "note": "Park below the town; ZTL above."
+  },
+  {
+   "id": "monteriggioni",
+   "name": "Monteriggioni",
+   "layer": "tuscany",
+   "kind": "sight",
+   "lat": 43.39,
+   "lon": 11.223,
+   "note": "Intact walls, good at sunset, twenty minutes from Siena."
+  },
+  {
+   "id": "venezia-sl",
+   "name": "Venezia Santa Lucia",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 45.441,
+   "lon": 12.321
+  },
+  {
+   "id": "cannaregio",
+   "name": "Cannaregio apartment",
+   "layer": "venice",
+   "kind": "lodging",
+   "lat": 45.446,
+   "lon": 12.332,
+   "note": "Ten minutes' walk from the station — the right call with luggage for one night. Jewish ghetto and the cicchetti bars are here."
+  },
+  {
+   "id": "rialto",
+   "name": "Rialto bridge and market",
+   "layer": "venice",
+   "kind": "sight",
+   "lat": 45.438,
+   "lon": 12.336
+  },
+  {
+   "id": "san-marco",
+   "name": "Piazza San Marco",
+   "layer": "venice",
+   "kind": "sight",
+   "lat": 45.434,
+   "lon": 12.339,
+   "note": "After 21:00 and again at 06:30. Those are the only two times worth it in August."
+  },
+  {
+   "id": "zattere",
+   "name": "Dorsoduro and the Zattere",
+   "layer": "venice",
+   "kind": "sight",
+   "lat": 45.43,
+   "lon": 12.326
+  },
+  {
+   "id": "vce-airport",
+   "name": "Marco Polo airport (VCE)",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 45.505,
+   "lon": 12.351,
+   "note": "Second van pickup and return; the flight home leaves late morning."
+  },
+  {
+   "id": "mestre",
+   "name": "Mestre / Tessera",
+   "layer": "venice",
+   "kind": "lodging",
+   "lat": 45.49,
+   "lon": 12.243,
+   "note": "Airport-area lodging for the final night. Two family rooms, free parking."
+  },
+  {
+   "id": "ortisei",
+   "name": "Ortisei apartment",
+   "layer": "dolomites",
+   "kind": "lodging",
+   "lat": 46.575,
+   "lon": 11.672,
+   "note": "Mont Sëuc gondola leaves from the middle of the village. Mobil Card (free buses) comes with most accommodation."
+  },
+  {
+   "id": "alpe-di-siusi",
+   "name": "Alpe di Siusi",
+   "layer": "dolomites",
+   "kind": "trailhead",
+   "lat": 46.54,
+   "lon": 11.62,
+   "note": "Europe's largest high meadow. Road to Compatsch closed to cars 09:00–17:00; take the gondola."
+  },
+  {
+   "id": "seceda",
+   "name": "Seceda ridgeline",
+   "layer": "dolomites",
+   "kind": "trailhead",
+   "lat": 46.6,
+   "lon": 11.72,
+   "note": "The signature ridge. Descend via Pieralongia and Troier to Col Raiser, 3–4 hours downhill.",
+   "booking": {
+    "required": true,
+    "opens": "April, for the season",
+    "price": "€74 adult return, or covered by the Gardena Card",
+    "url": "https://www.seceda.it/",
+    "note": "Timed 30-minute slots required from 2026."
+   }
+  },
+  {
+   "id": "col-raiser",
+   "name": "Col Raiser / Santa Cristina",
+   "layer": "dolomites",
+   "kind": "transport",
+   "lat": 46.56,
+   "lon": 11.72,
+   "note": "Bottom of the Seceda descent; bus back to Ortisei on the Mobil Card."
+  },
+  {
+   "id": "passo-gardena",
+   "name": "Selva and Passo Gardena",
+   "layer": "dolomites",
+   "kind": "trailhead",
+   "lat": 46.55,
+   "lon": 11.81,
+   "note": "Piccola Cir via ferrata (beginner classic, ~5 h) and the Vallunga valley walk.",
+   "booking": {
+    "required": true,
+    "opens": "spring",
+    "price": "~€160–180 pp with an IFMGA guide, gear included",
+    "note": "Book through the Ortisei or Selva guide office."
+   }
+  },
+  {
+   "id": "tre-cime",
+   "name": "Tre Cime di Lavaredo",
+   "layer": "dolomites",
+   "kind": "trailhead",
+   "lat": 46.61,
+   "lon": 12.3,
+   "note": "The loop is ~6 miles, 4 hours with rifugio stops at Lavaredo, Locatelli and Langalm.",
+   "booking": {
+    "required": true,
+    "opens": "late April",
+    "price": "€40 per car",
+    "url": "https://www.auronzo.info/",
+    "note": "Rifugio Auronzo toll road needs an advance slot; August days sell out. Fallback: park at Misurina, line 31 shuttle."
+   }
+  },
+  {
+   "id": "misurina",
+   "name": "Lago di Misurina",
+   "layer": "dolomites",
+   "kind": "sight",
+   "lat": 46.58,
+   "lon": 12.25
+  },
+  {
+   "id": "cortina",
+   "name": "Cortina d'Ampezzo",
+   "layer": "dolomites",
+   "kind": "sight",
+   "lat": 46.54,
+   "lon": 12.14,
+   "note": "Lunch stop on the drive out."
+  },
+  {
+   "id": "braies",
+   "name": "Lago di Braies",
+   "layer": "dolomites",
+   "kind": "sight",
+   "lat": 46.69,
+   "lon": 12.08,
+   "note": "Arrive before 09:00 — the lake is glassy and the vehicle restriction has not kicked in.",
+   "booking": {
+    "required": true,
+    "opens": "June",
+    "price": "€13–44 depending on lot and time",
+    "url": "https://pragsparking.com/",
+    "note": "Restriction runs Jul 1 – Sep 15, 09:00–16:00 only. A June trip skips this entirely."
+   }
+  },
+  {
+   "id": "bolzano",
+   "name": "Bolzano",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 46.5,
+   "lon": 11.35,
+   "note": "On the A22 arrival route up from Verona."
+  },
+  {
+   "id": "chiusa",
+   "name": "Chiusa / Klausen",
+   "layer": "transport",
+   "kind": "transport",
+   "lat": 46.64,
+   "lon": 11.57,
+   "note": "A22 exit for Val Gardena. Supermarket stop."
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "date": "2027-08-04",
+   "title": "Arrival in Naples",
+   "base": "Naples",
+   "body": "Land ~08:10. Drop bags, stay outside and moving to beat jet lag: Lungomare from Castel dell'Ovo, waterfront pizza, Spaccanapoli late afternoon. Early dinner, bed by 21:00.",
+   "places": [
+    "nap-airport",
+    "nap-apartment",
+    "nap-lungomare"
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2027-08-05",
+   "title": "Pompeii and Vesuvius",
+   "base": "Naples",
+   "body": "Campania Express (air-conditioned, reserved seats) to Pompei Scavi, first departure. Enter at 09:00. Afternoon: Vesuvius crater, or MANN if it's over 90°F.",
+   "places": [
+    "nap-centrale",
+    "pompeii",
+    "ercolano",
+    "vesuvius",
+    "nap-mann"
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2027-08-06",
+   "title": "Train to Rome; Vatican by night",
+   "base": "Rome",
+   "body": "Frecciarossa, 70 minutes. Pantheon, Navona, Trevi at midday; siesta 14:00–17:00; Vatican Museums Friday-night opening with the Sistine Chapel at a fraction of the daytime crowd.",
+   "places": [
+    "nap-centrale",
+    "termini",
+    "rome-apartment",
+    "pantheon",
+    "vatican"
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2027-08-07",
+   "title": "Ancient Rome",
+   "base": "Rome",
+   "body": "Colosseum at the first 8:30 entry, then Forum and Palatine while it's under 85°F. Apartment through the afternoon. Capitoline viewpoint and gelato late; Trastevere and Gianicolo for the evening.",
+   "places": [
+    "colosseum",
+    "capitoline",
+    "trastevere"
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2027-08-08",
+   "title": "St Peter's, Borghese, the girls' choice",
+   "base": "Rome",
+   "body": "St Peter's at 07:30 opening, dome climb before the line forms. Afternoon splits: Borghese for whoever wants Bernini, bikes in the gardens for everyone else. Splurge dinner.",
+   "places": [
+    "vatican",
+    "borghese"
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2027-08-09",
+   "title": "Train to Florence; van; into the hills",
+   "base": "Tuscany",
+   "body": "Frecciarossa 90 minutes, tram to the airport for the 9-seat van, supermarket stop, 45–60 minutes to the farm. Pool, unpack, first farm dinner.",
+   "places": [
+    "termini",
+    "flr-airport",
+    "agriturismo"
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2027-08-10",
+   "title": "Florence",
+   "base": "Tuscany",
+   "body": "Park at Villa Costanza, tram in. Dome climb at the booked 8:15 slot, then the Accademia. Mercato Centrale for lunch, Oltrarno, Piazzale Michelangelo at 18:00.",
+   "places": [
+    "villa-costanza",
+    "florence"
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2027-08-11",
+   "title": "Siena and a hill town",
+   "base": "Tuscany",
+   "body": "Siena by 09:00. Afternoon is either San Gimignano or the Val d'Orcia pair — pick by which side of Siena the farm lands on.",
+   "places": [
+    "siena",
+    "san-gimignano",
+    "pienza",
+    "montepulciano"
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2027-08-12",
+   "title": "Cooking class and rest day",
+   "base": "Tuscany",
+   "body": "Sleep in. Late-morning pasta class that ends with lunch. Nothing else scheduled — this is the designated bonding day. Monteriggioni at sunset if anyone wants an outing.",
+   "places": [
+    "agriturismo",
+    "monteriggioni"
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2027-08-13",
+   "title": "Van back; train to Venice",
+   "base": "Venice",
+   "body": "Van to Florence airport by 10:00, train to Venezia Santa Lucia. Grand Canal on the line 1 vaporetto, Rialto market, lost in Cannaregio. Cicchetti dinner standing up, San Marco after 21:00.",
+   "places": [
+    "flr-airport",
+    "venezia-sl",
+    "cannaregio",
+    "rialto",
+    "zattere",
+    "san-marco"
+   ]
+  },
+  {
+   "n": 11,
+   "date": "2027-08-14",
+   "title": "Dawn Venice; drive to Val Gardena",
+   "base": "Val Gardena",
+   "body": "06:30 in an empty Piazza San Marco. Van from Marco Polo late morning, A4–A22 to Chiusa and up to Ortisei, 2.5–3 hours plus August Saturday traffic.",
+   "places": [
+    "san-marco",
+    "vce-airport",
+    "bolzano",
+    "chiusa",
+    "ortisei"
+   ]
+  },
+  {
+   "n": 12,
+   "date": "2027-08-15",
+   "title": "Ferragosto on the Alpe di Siusi",
+   "base": "Val Gardena",
+   "body": "Mont Sëuc gondola from the village straight up to the meadow. Loop toward Compatsch, lunch at a malga, down by 14:00 before the thunderstorms. Village festa in the evening.",
+   "places": [
+    "ortisei",
+    "alpe-di-siusi"
+   ]
+  },
+  {
+   "n": 13,
+   "date": "2027-08-16",
+   "title": "Seceda",
+   "base": "Val Gardena",
+   "body": "Cable car at the booked slot. Ridgeline at the top, then the long downhill via Pieralongia to Col Raiser and the bus home. Rest afternoon.",
+   "places": [
+    "seceda",
+    "col-raiser"
+   ]
+  },
+  {
+   "n": 14,
+   "date": "2027-08-17",
+   "title": "Tre Cime di Lavaredo",
+   "base": "Val Gardena",
+   "body": "Leave 06:30 for the 1.5-hour drive via Passo Gardena and Cortina. The loop with rifugio stops — the trip's signature day. Misurina or Cortina on the way back.",
+   "places": [
+    "tre-cime",
+    "misurina",
+    "cortina"
+   ]
+  },
+  {
+   "n": 15,
+   "date": "2027-08-18",
+   "title": "Via ferrata and Passo Gardena",
+   "base": "Val Gardena",
+   "body": "Guided beginner via ferrata on Piccola Cir — real exposure, real summit, safe on the cables. Vallunga or the Ortisei pool in the afternoon. South Tyrolean splurge dinner.",
+   "places": [
+    "passo-gardena"
+   ]
+  },
+  {
+   "n": 16,
+   "date": "2027-08-19",
+   "title": "Braies at dawn; drive to Venice",
+   "base": "Venice airport",
+   "body": "Leave at 06:00 for Lago di Braies before the 09:00 restriction and while the lake is still glassy. Shoreline loop or a rowboat, then Dobbiaco–Cortina–Belluno–A27, lunch in Cortina.",
+   "places": [
+    "braies",
+    "cortina",
+    "mestre"
+   ]
+  },
+  {
+   "n": 17,
+   "date": "2027-08-20",
+   "title": "Home",
+   "base": null,
+   "body": "Van back at Marco Polo (VCE) by 08:30; the flight home leaves late morning and lands in Salt Lake City that night.",
+   "places": [
+    "vce-airport"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "from": "nap-centrale",
+   "to": "termini",
+   "mode": "train",
+   "duration": "70 min",
+   "note": "Frecciarossa or Italo, €20–40 pp booked ahead"
+  },
+  {
+   "from": "termini",
+   "to": "flr-airport",
+   "mode": "train",
+   "duration": "90 min",
+   "note": "Frecciarossa to Santa Maria Novella, then tram to the airport for the van"
+  },
+  {
+   "from": "flr-airport",
+   "to": "agriturismo",
+   "mode": "drive",
+   "duration": "~1 h",
+   "note": "9-seat van; never drive into the Florence ZTL"
+  },
+  {
+   "from": "flr-airport",
+   "to": "venezia-sl",
+   "mode": "train",
+   "duration": "2 h",
+   "note": "€30–45 pp"
+  },
+  {
+   "from": "vce-airport",
+   "to": "ortisei",
+   "mode": "drive",
+   "duration": "2.5–3 h",
+   "note": "A4–A22 via Verona and Bolzano, exit Chiusa",
+   "via": [
+    [
+     11.6,
+     45.5
+    ],
+    [
+     10.99,
+     45.44
+    ],
+    [
+     11.12,
+     46.07
+    ],
+    [
+     11.35,
+     46.5
+    ],
+    [
+     11.57,
+     46.64
+    ]
+   ]
+  },
+  {
+   "from": "ortisei",
+   "to": "vce-airport",
+   "mode": "drive",
+   "duration": "~3 h",
+   "note": "Scenic exit via Braies, Cortina and Belluno",
+   "via": [
+    [
+     11.8,
+     46.75
+    ],
+    [
+     12.08,
+     46.69
+    ],
+    [
+     12.14,
+     46.54
+    ],
+    [
+     12.22,
+     46.14
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Colosseum booking guide",
+   "url": "https://untolditaly.com/how-to-buy-tickets-for-the-colosseum-rome/"
+  },
+  {
+   "title": "Rifugio Auronzo toll road 2026",
+   "url": "https://www.moonhoneytravel.com/rifugio-auronzo-toll-road/"
+  },
+  {
+   "title": "Dolomites in June",
+   "url": "https://huttohuthikingdolomites.com/blog/dolomites-in-june"
+  }
+ ]
+}
