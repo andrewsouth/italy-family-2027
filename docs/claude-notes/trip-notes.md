@@ -19,7 +19,7 @@ The site was built on Nov 28, 2026 from the travel-atlas trip file (`italy-2027.
 8. **Lodging not booked:** Naples (Chiaia or Centro Storico), Rome (Monti, Campo de' Fiori, or Navona; confirm air conditioning), the farm, Cannaregio, Ortisei, and the airport hotel (two family rooms). Keep addresses off the site.
 9. **Flights:** not booked. Keep flight numbers off the site.
 10. **ETIAS:** check whether the EU's travel authorization is required for US visitors by summer 2027; check every passport's expiry.
-11. **Publishing:** create the GitHub repo `andrewsouth/italy-family-2027` (public), push, and turn on Pages (main, root). Ask Andrew first.
+11. ~~Publishing~~ Done Nov 28, 2026: public repo `andrewsouth/italy-family-2027`, Pages from `main` (root).
 12. **Travel directory card:** add a `trip.json` and run `./travel add ../italy-family-2027` from the `travel` repo.
 
 ## Files

@@ -2,7 +2,7 @@
 
 The South family's trip to Italy, south to north: Naples, Rome, Tuscany, Venice, and the Dolomites in sixteen nights.
 
-**Site:** https://andrewsouth.github.io/italy-family-2027/ (once published)
+**Site:** https://andrewsouth.github.io/italy-family-2027/
 
 | Page | What |
 |---|---|

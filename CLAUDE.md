@@ -1,6 +1,6 @@
 # italy-family-2027
 
-Public GitHub Pages site for the South family's Italy trip in 2027 (Naples, Rome, Tuscany, Venice, Dolomites; 16 nights). Planned home: https://andrewsouth.github.io/italy-family-2027/ (Pages serving `main`, repo root). **Not on GitHub yet:** ask Andrew before creating the repo or pushing for the first time.
+Public GitHub Pages site for the South family's Italy trip in 2027 (Naples, Rome, Tuscany, Venice, Dolomites; 16 nights). Live at https://andrewsouth.github.io/italy-family-2027/ (repo `andrewsouth/italy-family-2027`, public; Pages serves `main`, repo root; published Nov 28, 2026).
 
 - Same format as `thailand-moto-loop` (Ride Northern Thailand), but bigger: a tour page, five region pages, a plan page, and a links page.
 - **The trip data is `data/trip.json`** (places with lat/lon, days, routes, bookings, layer colors). It came from the paused travel-atlas project (`~/Downloads/travel-atlas.zip`, `src/data/trips/italy-2027.json`), with the flight number removed. Edit days, notes, and bookings there, not in the built pages.
