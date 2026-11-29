@@ -20,7 +20,7 @@ The site was built on Nov 28, 2026 from the travel-atlas trip file (`italy-2027.
 9. **Flights:** not booked. Keep flight numbers off the site.
 10. **ETIAS:** check whether the EU's travel authorization is required for US visitors by summer 2027; check every passport's expiry.
 11. ~~Publishing~~ Done Nov 28, 2026: public repo `andrewsouth/italy-family-2027`, Pages from `main` (root).
-12. **Travel directory card:** add a `trip.json` and run `./travel add ../italy-family-2027` from the `travel` repo.
+12. ~~Travel directory card~~ Done Nov 28, 2026 (`trip.json`, published to andrewsouth.github.io/travel). If the dates change, update it and rerun `./travel add ../italy-family-2027`.
 
 ## Files
 See `README.md` and `CLAUDE.md`. Photo sources and licenses are in `images/credits.json`. Map routes (OSRM): Florence airport to the farm about 95 km; Venice airport to Ortisei about 338 km; the way out by Braies, Cortina, and Belluno about 320 km; the Tre Cime day about 175 km round trip. All depend on the placeholder farm position for Tuscany.

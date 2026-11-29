@@ -1,0 +1,28 @@
+{
+  "slug": "italy-family-2027",
+  "title": "Italy, South to North",
+  "summary": "Sixteen nights from Naples to the Dolomites: Pompeii and Vesuvius, Rome, a Tuscan farm with day trips to Florence and Siena, one night in Venice, and five nights hiking around Ortisei.",
+  "status": "planning",
+  "type": "family",
+  "themes": ["history", "food", "hiking", "mountains", "cities"],
+  "when": "August 4 to 20, 2027 (or June 12 to 26)",
+  "start": "2027-08-04",
+  "end": "2027-08-20",
+  "group": "South family",
+  "stops": [
+    {"name": "Naples", "country": "Italy", "lat": 40.842, "lng": 14.245},
+    {"name": "Pompeii", "country": "Italy", "lat": 40.749, "lng": 14.489},
+    {"name": "Rome", "country": "Italy", "lat": 41.895, "lng": 12.474},
+    {"name": "Florence", "country": "Italy", "lat": 43.773, "lng": 11.256},
+    {"name": "Siena", "country": "Italy", "lat": 43.318, "lng": 11.33},
+    {"name": "Venice", "country": "Italy", "lat": 45.438, "lng": 12.336},
+    {"name": "Ortisei", "country": "Italy", "lat": 46.575, "lng": 11.672},
+    {"name": "Tre Cime di Lavaredo", "country": "Italy", "lat": 46.61, "lng": 12.3}
+  ],
+  "route": true,
+  "cover": "images/cover.jpg",
+  "cover_caption": "The view from Seceda, Val Gardena, by NorbertNagel (CC BY-SA 4.0)",
+  "site": "https://andrewsouth.github.io/italy-family-2027/",
+  "visibility": "public",
+  "notes": "Card for the travel atlas (andrewsouth/travel). Dates follow the August plan; if June wins, change start, end, and when here, then run ./travel add ../italy-family-2027 from the travel repo."
+}

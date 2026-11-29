@@ -14,4 +14,4 @@ Public GitHub Pages site for the South family's Italy trip in 2027 (Naples, Rome
 - **This repo is public.** Exception to Andrew's usual rule: he decided (Nov 2026) that the family's first names (Andrew, Courtenay, Claire, Kate, Rachel, Lily) are fine on this site. Still keep out: passports, flight numbers, booking confirmations, phone numbers, and exact lodging addresses (apartments are shown by neighborhood only; the farm's map position is a placeholder).
 - Style: AJS (Georgia headings, Arial body, navy #002E5D). Region colors come from the trip data: Naples #c8102e, Rome #d98c00, Tuscany #2e7d4f, Venice #0f7c8a, Dolomites #5b3fa8.
 - Trip decisions and open questions: `docs/claude-notes/trip-notes.md`.
-- A `trip.json` card for the `travel` directory repo has not been made yet (`./travel add ../italy-family-2027` from that repo).
+- `trip.json` is this trip's card for the `travel` directory (andrewsouth.github.io/travel). After changing it, run `./travel add ../italy-family-2027` from the `travel` repo (that also publishes the directory).
