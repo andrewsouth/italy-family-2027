@@ -53,8 +53,8 @@ ul.cal .d{font-family:var(--display);color:var(--head)}
 .calc{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:14px}
 .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 14px}
 label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
-input{font:inherit;font-size:.95rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
-input:focus-visible{outline:2px solid var(--head);outline-offset:2px}
+input,select{font:inherit;font-size:.95rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
+input:focus-visible,select:focus-visible{outline:2px solid var(--head);outline-offset:2px}
 .check{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--fg)}
 .check input{width:18px;height:18px}
 .total{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
@@ -97,6 +97,7 @@ body{margin:0}
   <tr><td>Dolomites</td><td class="win">Mountain huts (rifugi) open June 10 to 20; late June is peak alpine wildflowers</td><td>Full season; huts and trails at their busiest</td></tr>
   <tr><td>Lago di Braies</td><td class="win">No vehicle restriction (it runs Jul 1 to Sep 15)</td><td>Restricted 9:00 to 16:00; we'd arrive before 9:00, parking booked</td></tr>
   <tr><td>Crowds and prices</td><td class="win">Well below August</td><td>Peak season everywhere</td></tr>
+  <tr><td>Airfare</td><td>About $1,370 to $1,620 a seat (about $8,200 to $9,700 for six)</td><td class="win">About $610 to $880 a seat (about $3,700 to $5,300 for six)</td></tr>
   <tr><td>Daylight</td><td class="win">About an hour longer</td><td>Long, but shorter</td></tr>
   <tr><td>Heat in Naples and Rome</td><td class="win">Hot, usually a little less</td><td>Hottest weeks of the year</td></tr>
   <tr><td>Holidays</td><td>June 2 (Republic Day) is before we arrive</td><td>Ferragosto, Aug 15: Italy goes on holiday; roads and the mountains fill</td></tr>
@@ -118,7 +119,7 @@ body{margin:0}
 <h2>Booking calendar (August dates)</h2>
 <div class="tbl"><table>
   <tr><th>Book</th><th>When it opens</th><th class="n">Do it by</th></tr>
-  <tr><td>Flights (Salt Lake City to Naples, home from Venice)</td><td>Now: about 11 months ahead</td><td class="n">As soon as dates are set</td></tr>
+  <tr><td>Flights (Salt Lake City to Naples, home from Venice; <a href="#flights">fares</a>)</td><td>Now: about 11 months ahead</td><td class="n">As soon as dates are set</td></tr>
   <tr><td>Seceda lift slot, Tre Cime toll road, via ferrata guide</td><td>April (spring, for the season)</td><td class="n">April 2027</td></tr>
   <tr><td>Fast trains (Naples, Rome, Florence, Venice)</td><td>About 4 months ahead</td><td class="n">Early April 2027</td></tr>
   <tr><td>Pompeii (named tickets)</td><td>Well ahead; daily cap</td><td class="n">May 2027</td></tr>
@@ -149,8 +150,23 @@ body{margin:0}
 <tr><td>Train: Roma Termini to Florence airport (FLR) (90 min)</td><td>Transport</td><td>see the fare estimate below</td><td>Fares open about 4 months ahead</td></tr>
 <tr><td>Train: Florence airport (FLR) to Venezia Santa Lucia (2 h)</td><td>Transport</td><td>€30–45 pp</td><td>Fares open about 4 months ahead</td></tr></table></div>
 
+<h2 id="flights">Flights</h2>
+<p class="note" style="margin-top:0">Searched on Kayak and Delta on Nov 28, 2026, for six seats (all priced as adults), Salt Lake City to Naples and home from Venice, at most one stop each way unless noted. Prices are per seat for the round trip; the Kayak fares are basic economy with checked bags extra. Nothing is booked, and summer fares move a lot over the winter.</p>
+<div class="tbl"><table>
+  <tr><th>Dates searched</th><th>Option</th><th class="n">Per seat</th><th class="n">For six</th></tr>
+  <tr><td>Aug 3 to 20</td><td>American, via Chicago and Philadelphia (cheapest)</td><td class="n">~$612</td><td class="n">~$3,670</td></tr>
+  <tr><td>Aug 3 to 20</td><td>United, via Denver and Frankfurt (2 stops out)</td><td class="n">~$685</td><td class="n">~$4,110</td></tr>
+  <tr><td>Aug 3 to 20</td><td>Delta and Air France via Paris, home via Atlanta</td><td class="n">~$816 to $878</td><td class="n">~$4,900 to $5,270</td></tr>
+  <tr><td>Aug 3 to 20</td><td>Delta and KLM via New York, lands in Naples at 8:10 am (fits Day 1 best)</td><td class="n">~$1,150 to $1,240</td><td class="n">~$6,900 to $7,450</td></tr>
+  <tr><td>Jun 1 to 14</td><td>Cheapest one-stop (Iberia out, Air Canada home)</td><td class="n">~$1,236</td><td class="n">~$7,410</td></tr>
+  <tr><td>Jun 6 to 19</td><td>American, via Chicago and Philadelphia (cheapest)</td><td class="n">~$1,373</td><td class="n">~$8,240</td></tr>
+  <tr><td>Jun 6 to 19</td><td>All Delta, via Atlanta out and Amsterdam home</td><td class="n">~$1,622</td><td class="n">~$9,730</td></tr>
+  <tr><td>Jun 13 to 26</td><td>Cheapest one-stop</td><td class="n">~$1,373</td><td class="n">~$8,240</td></tr>
+</table></div>
+<p class="note">Delta SkyMiles: the all-Delta June flight priced at about 170,000 miles plus $65 in taxes per seat. Putting some seats on miles cuts the cash cost more than any change of dates; the calculator below has a box for that. Kid fares were not checked (the search needs each girl's age).</p>
+
 <h2>Budget calculator</h2>
-<p class="note" style="margin-top:0">Ticket prices come from the table above. <span class="guess">Rough guess</span> marks defaults that are placeholders until we have real quotes: change any number and the total updates. International flights and travel insurance are not included.</p>
+<p class="note" style="margin-top:0">Ticket prices come from the table above. <span class="guess">Rough guess</span> marks defaults that are placeholders until we have real quotes: change any number and the total updates. Flights are in dollars (from the search above) and are converted to euros for the total. Travel insurance is not included.</p>
 <div class="calc" id="calc">
   <div class="inputs">
     <label>Adults<input type="number" id="adults" value="2" min="0"></label>
@@ -166,6 +182,20 @@ body{margin:0}
     <label>Venice apartment × 1<input type="number" id="l_ven" value="450"></label>
     <label>Ortisei apartment × 5<input type="number" id="l_dol" value="450"></label>
     <label>Airport hotel, 2 rooms × 1<input type="number" id="l_air" value="300"></label>
+  </div>
+  <h3>Flights, US dollars</h3>
+  <div class="inputs">
+    <label>Fare estimate<select id="f_pick">
+      <option value="612">August, cheapest one-stop (~$612)</option>
+      <option value="816" selected>August, Delta via Paris (~$816)</option>
+      <option value="1195">August, Delta via New York, 8:10 am arrival (~$1,195)</option>
+      <option value="1236">June 1 to 14, cheapest one-stop (~$1,236)</option>
+      <option value="1373">June, cheapest one-stop (~$1,373)</option>
+      <option value="1622">June, all Delta via Atlanta (~$1,622)</option>
+    </select></label>
+    <label>$ per seat, round trip<input type="number" id="fare" value="816"></label>
+    <label>Seats paid with miles ($65 taxes each)<input type="number" id="miles" value="0" min="0"></label>
+    <label>Checked bags and seat fees, $ <span class="guess">Rough guess</span><input type="number" id="bags" value="500"></label>
   </div>
   <h3>Getting around</h3>
   <div class="inputs">
@@ -195,7 +225,10 @@ body{margin:0}
   const eur = n => "€" + Math.round(n).toLocaleString("en-US");
   function run() {
     const A = v("adults"), K = v("kids"), P = A + K;
+    const fx = v("fx") || 1, M = Math.min(v("miles"), P);
     const L = [
+      [`Flights: ${P - M} seats at $${v("fare").toLocaleString("en-US")}` + (M ? `, ${M} on miles ($65 each)` : ""), ((P - M) * v("fare") + M * 65) / fx],
+      ["Checked bags and seat fees", v("bags") / fx],
       ["Lodging: Naples, 2 nights", 2 * v("l_nap")], ["Lodging: Rome, 3 nights", 3 * v("l_rome")],
       ["Lodging: Tuscan farm, 4 nights", 4 * v("l_tus")], ["Lodging: Venice, 1 night", v("l_ven")],
       ["Lodging: Ortisei, 5 nights", 5 * v("l_dol")], ["Lodging: airport hotel, 1 night", v("l_air")],
@@ -220,6 +253,7 @@ body{margin:0}
     document.getElementById("usd").textContent = "≈ $" + Math.round(total * v("fx")).toLocaleString("en-US") + " US";
     document.getElementById("pp").textContent = P ? "≈ $" + Math.round(total * v("fx") / P).toLocaleString("en-US") + " per person" : "";
   }
+  document.getElementById("f_pick").addEventListener("change", e => { document.getElementById("fare").value = e.target.value; });
   document.getElementById("calc").addEventListener("input", run);
   run();
 })();
